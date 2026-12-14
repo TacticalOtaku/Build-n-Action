@@ -1,6 +1,6 @@
 import { Handle, Position } from "@xyflow/react";
-import type { PinId } from "../../../core/registry/constants";
-import { useT } from "../../services";
+import type { PinId } from "../../../core/data/constants";
+import { useT } from "../../shared/services";
 
 /** Labelled output pins stacked on the right edge of a card. */
 export function OutputPins({ pins }: { pins: readonly PinId[] }) {

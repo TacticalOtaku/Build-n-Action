@@ -1,10 +1,10 @@
-import { useState, type DragEvent, type FocusEvent, type KeyboardEvent } from "react";
-import type { BlueprintSource } from "../../core/blueprint/types";
+import { useMemo, useState, type DragEvent, type FocusEvent, type KeyboardEvent } from "react";
+import type { BlueprintSource } from "../../core/model/blueprint";
 import { describeBlueprint } from "../../core/phrase/describe";
-import { Icon } from "../icons";
-import { useServices, useT } from "../services";
-import { matchesSearch } from "../text-search";
-import { parseDragText } from "../../runtime/editor-host";
+import { Icon } from "../shared/icons";
+import { useServices, useT } from "../shared/services";
+import { matchesSearch } from "../shared/text-search";
+import { parseDragText } from "../../runtime/editor/editor-host";
 
 export interface BlueprintListProps {
   blueprints: readonly BlueprintSource[];
@@ -109,12 +109,22 @@ export function BlueprintList({
   const [over, setOver] = useState(false);
   const [savedId, setSavedId] = useState<string | null>(null);
   const [menuFor, setMenuFor] = useState<string | null>(null);
-  const rows = blueprints.map((blueprint) => {
-    const name = blueprint.name || t("BNA.UI.Rail.untitled");
-    const sentence = describeBlueprint(blueprint, fmt)[0];
-    if (confirming !== blueprint.id && !matchesSearch(query, name, sentence ?? "")) return null;
-    return { blueprint, name, sentence };
-  });
+  const described = useMemo(
+    () =>
+      blueprints.map((blueprint) => ({
+        blueprint,
+        name: blueprint.name || t("BNA.UI.Rail.untitled"),
+        sentence: describeBlueprint(blueprint, fmt)[0],
+      })),
+    [blueprints, fmt, t],
+  );
+  const rows = useMemo(
+    () =>
+      described.map((row) =>
+        confirming !== row.blueprint.id && !matchesSearch(query, row.name, row.sentence ?? "") ? null : row,
+      ),
+    [described, confirming, query],
+  );
   const shown = rows.filter(Boolean).length;
   return (
     <nav

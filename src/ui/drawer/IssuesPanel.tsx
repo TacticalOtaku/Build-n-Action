@@ -1,10 +1,10 @@
 import { useMemo } from "react";
-import type { BlueprintSource } from "../../core/blueprint/types";
+import type { BlueprintSource } from "../../core/model/blueprint";
 import type { LintIssue } from "../../core/engine/lint";
 import { nodeTitle } from "../canvas/node-title";
 import { LintMark } from "../lint/LintMark";
 import { lintMessage, sortIssues } from "../lint/lint-view";
-import { useT } from "../services";
+import { useT } from "../shared/services";
 
 export interface IssuesPanelProps {
   blueprint: BlueprintSource;

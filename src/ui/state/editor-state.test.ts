@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createBlueprint } from "../../core/blueprint/factory";
-import type { BlueprintSource } from "../../core/blueprint/types";
+import type { BlueprintSource } from "../../core/model/blueprint";
 import { makeCondition, makeEdge, makeNode } from "../../core/testing/graph";
 import {
   HISTORY_LIMIT,

@@ -1321,8 +1321,6 @@
         "redo": "Redo (Ctrl+Y)",
         "test": "Show a test run",
         "testStop": "Hide the test run",
-        "themeDark": "Switch to the dark theme",
-        "themeLight": "Switch to the light theme",
         "fxFull": "Effects: full",
         "fxReduced": "Effects: reduced",
         "fxOff": "Effects: off",
@@ -1559,34 +1557,10 @@
       "contradiction": "This check contradicts an earlier check of the same kind, so the condition can never pass.",
       "signal-unmatched": "No blueprint here both sends and receives the signal “{name}”.",
       "cost-without-optional": "A cost needs “Ask the player” turned on.",
-      "migrated": "Converted from the previous version. Check that it works as expected.",
       "item-tick-off-item": "This blueprint is not on an item, so “Only rolls with this item” has no effect here.",
       "optional-on-trigger": "There is no roll dialog to ask in here, so this result applies at once and its cost is not paid.",
       "region-event-off-region": "This event only fires on a region; this blueprint is not on one.",
       "counter-unknown": "No counter “{name}” is set up; it works with default settings."
-    },
-    "Migration": {
-      "Warning": {
-        "invalidId": "The bonus had an invalid id and received a new one.",
-        "unknownFilter": "The filter “{filter}” is not supported and was left out.",
-        "unknownType": "The bonus type “{type}” is not supported and was not converted."
-      },
-      "title": "Migrate the world to blueprints",
-      "intro": "Converts every v1 bonus in this world's actors, items, effects, regions and templates into a blueprint. The originals are kept as backups until you delete them, and running this again converts nothing twice. Start with a scan: it changes nothing.",
-      "packs": "Also include these compendiums",
-      "locked": "locked; unlocked for the run",
-      "scan": "Scan",
-      "scanSummary": "Found {documents} document(s) to update: {converted} v1 bonus(es) will convert, {repaired} migrated blueprint(s) will be repaired, {failed} cannot be read.",
-      "doneSummary": "Updated {documents} document(s): {converted} bonus(es) converted, {repaired} blueprint(s) repaired, {failed} left as they were, {errors} error(s).",
-      "nothing": "Nothing left to convert or repair.",
-      "entry": "{type}: {converted} converted, {repaired} repaired, {failed} not readable",
-      "entryError": "Not migrated: {error}",
-      "back": "Back",
-      "run": "Migrate now",
-      "running": "Migrating… {done} of {total}",
-      "deleteBackups": "Delete backups",
-      "deleteBackupsConfirm": "Delete the kept v1 originals from every document? Converted blueprints stay. This cannot be undone.",
-      "backupsDeleted": "Deleted the backups of {count} document(s)."
     },
     "Storage": {
       "invalidBlueprint": "A saved blueprint is damaged and was skipped (problem at “{path}”)."
@@ -1619,15 +1593,6 @@
       "debug": {
         "name": "Debug logging",
         "hint": "Write detailed Build-n-Action diagnostics to the browser console on this device."
-      },
-      "migration": {
-        "name": "Migrate the world",
-        "label": "Open the migration",
-        "hint": "Convert every v1 bonus in the world (and chosen compendiums) into blueprints, with a dry run first."
-      },
-      "showSheetTab": {
-        "name": "Blueprints tab on character sheets",
-        "hint": "Kept from v1 for a later version; it has no effect yet."
       }
     },
     "Runtime": {

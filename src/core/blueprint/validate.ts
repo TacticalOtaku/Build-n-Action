@@ -1,9 +1,8 @@
 import { outputPins, wouldCreateCycle } from "../graph/connections";
-import { NODE_KINDS, type NodeKind, type PinId } from "../registry/constants";
+import { NODE_KINDS, type NodeKind, type PinId } from "../data/constants";
 import { hasDefinition } from "../registry/index";
-import { isValidId } from "./ids";
-import { COUNTER_RESETS } from "../counters/counters";
-import { SCHEMA_VERSION, type BlueprintSource, type CounterReset } from "./types";
+import { isValidId } from "../ids/ids";
+import { COUNTER_RESETS, SCHEMA_VERSION, type BlueprintSource, type CounterReset } from "../model/blueprint";
 
 export type ValidationCode =
   | "notObject"

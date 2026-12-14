@@ -1,9 +1,10 @@
 /**
  * Copy the built module (dist/module/) into the local Foundry Data/modules/build-n-action folder.
- * Target root: FOUNDRY_DATA env var, or %LOCALAPPDATA%/FoundryVTT/Data.
+ * Target root: FOUNDRY_DATA env var, or OS default FoundryVTT/Data directory.
  */
 import { cp, readFile, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
+import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 
 const MODULE_ID = "build-n-action";
@@ -15,9 +16,15 @@ async function readManifestId(dir) {
   return JSON.parse(await readFile(manifest, "utf8")).id ?? null;
 }
 
-const dataRoot =
-  process.env.FOUNDRY_DATA ??
-  (process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, "FoundryVTT", "Data") : null);
+function defaultDataRoot() {
+  if (process.platform === "darwin")
+    return join(homedir(), "Library", "Application Support", "FoundryVTT", "Data");
+  if (process.platform === "win32" && process.env.LOCALAPPDATA)
+    return join(process.env.LOCALAPPDATA, "FoundryVTT", "Data");
+  return join(homedir(), ".local", "share", "FoundryVTT", "Data");
+}
+
+const dataRoot = process.env.FOUNDRY_DATA ?? defaultDataRoot();
 if (!dataRoot || !existsSync(join(dataRoot, "modules"))) {
   console.error(`Foundry Data folder not found (${dataRoot}). Set FOUNDRY_DATA.`);
   process.exit(1);

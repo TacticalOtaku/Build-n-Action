@@ -1,40 +1,54 @@
 /* Build-n-Action inside Foundry. Every rule is scoped to .bna-* so Foundry and dnd5e stay untouched. */
 
 .bna-surface {
-  --bna-paper: #eef2f7;
-  --bna-raised: #ffffff;
-  --bna-ink: #1a2b52;
-  --bna-muted: #56688a;
-  --bna-line: rgba(26, 43, 82, 0.18);
-  --bna-when: #a86a00;
-  --bna-if: #177a5e;
-  --bna-then: #bf3f2a;
-  --bna-then-ink: #ffffff;
+  --bna-paper: #f4efe6;
+  --bna-raised: #ece6da;
+  --bna-sunken: #e4ddd0;
+  --bna-ink: #1c1915;
+  --bna-muted: #564f46;
+  --bna-line: rgba(28, 25, 21, 0.14);
+  --bna-when: #9c6514;
+  --bna-when-text: #784c0a;
+  --bna-if: #1e6e48;
+  --bna-if-text: #17593a;
+  --bna-then: #b34232;
+  --bna-then-text: #993122;
+  --bna-then-ink: #faf7f1;
+  font-variant-numeric: tabular-nums;
 }
 
 body.theme-dark .bna-surface,
 .themed.theme-dark .bna-surface {
-  --bna-paper: #0c1522;
-  --bna-raised: #131e30;
-  --bna-ink: #d5deea;
-  --bna-muted: #8796ad;
-  --bna-line: rgba(213, 222, 234, 0.16);
-  --bna-when: #e8b05a;
-  --bna-if: #6ccbae;
-  --bna-then: #ee7a63;
-  --bna-then-ink: #0c1522;
+  --bna-paper: #0b0d12;
+  --bna-raised: #12151d;
+  --bna-sunken: #090b10;
+  --bna-ink: #f0ede6;
+  --bna-muted: #a6a29a;
+  --bna-line: rgba(242, 236, 224, 0.14);
+  --bna-when: #d4a259;
+  --bna-when-text: #e2b46a;
+  --bna-if: #63c393;
+  --bna-if-text: #72cf9f;
+  --bna-then: #e2786a;
+  --bna-then-text: #ec887a;
+  --bna-then-ink: #0b0d12;
 }
 
+body.theme-light .bna-surface,
 .themed.theme-light .bna-surface {
-  --bna-paper: #eef2f7;
-  --bna-raised: #ffffff;
-  --bna-ink: #1a2b52;
-  --bna-muted: #56688a;
-  --bna-line: rgba(26, 43, 82, 0.18);
-  --bna-when: #a86a00;
-  --bna-if: #177a5e;
-  --bna-then: #bf3f2a;
-  --bna-then-ink: #ffffff;
+  --bna-paper: #f4efe6;
+  --bna-raised: #ece6da;
+  --bna-sunken: #e4ddd0;
+  --bna-ink: #1c1915;
+  --bna-muted: #564f46;
+  --bna-line: rgba(28, 25, 21, 0.14);
+  --bna-when: #9c6514;
+  --bna-when-text: #784c0a;
+  --bna-if: #1e6e48;
+  --bna-if-text: #17593a;
+  --bna-then: #b34232;
+  --bna-then-text: #993122;
+  --bna-then-ink: #faf7f1;
 }
 
 /* Roll dialog: choices and reminders. Sizes follow Foundry's own variables so the panel belongs to the dialog. */
@@ -66,7 +80,7 @@ body.theme-dark .bna-surface,
 
 .bna-panel .bna-note strong {
   margin-right: 6px;
-  color: var(--bna-when);
+  color: var(--bna-when-text);
   font-weight: 600;
 }
 
@@ -153,7 +167,7 @@ body.theme-dark .bna-surface,
 
 .bna-panel .bna-choice.is-applied .bna-choice__apply {
   background: transparent;
-  color: var(--bna-then);
+  color: var(--bna-then-text);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -167,112 +181,24 @@ body.theme-dark .bna-surface,
   margin: 0 0 8px;
 }
 
+.bna-editor-window .window-header {
+  border-bottom: 1px solid rgba(242, 236, 224, 0.11);
+  background: #12151d;
+}
+
+body.theme-light .bna-editor-window .window-header,
+.bna-editor-window.themed.theme-light .window-header {
+  border-bottom: 1px solid rgba(28, 25, 21, 0.11);
+  background: #ece6da;
+}
+
 .bna-editor-window .window-content {
   padding: 0;
   overflow: hidden;
 }
 
-/* Migration wizard. */
-.bna-migration {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 10px;
-  min-height: 0;
-  padding: 4px 2px;
-  color: var(--bna-ink);
-}
-
-/* Long pack lists scroll, so the actions stay in view. */
-.bna-migration fieldset {
-  display: grid;
-  gap: 4px;
-  min-height: 0;
-  overflow-y: auto;
-  border: 1px solid var(--bna-line);
-  border-radius: 4px;
-}
-
-.bna-migration__pack {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.bna-migration__summary {
-  margin: 0;
-  padding-left: 10px;
-  border-left: 3px solid var(--bna-then);
-  font-weight: 600;
-}
-
-.bna-migration__list {
-  flex: 1;
-  display: grid;
-  align-content: start;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  overflow-y: auto;
-  list-style: none;
-}
-
-.bna-migration__list li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 3px 4px;
-  border-bottom: 1px solid var(--bna-line);
-}
-
-.bna-migration__list li.is-error {
-  border-left: 3px solid var(--bna-then);
-}
-
-.bna-migration__link {
-  width: auto;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--bna-ink);
-  text-align: left;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.bna-migration__muted {
-  color: var(--bna-muted);
-  font-size: var(--font-size-12, 12px);
-}
-
-.bna-migration__actions {
-  display: flex;
-  margin-top: auto;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.bna-migration__actions button {
-  width: auto;
-}
-
-.bna-migration__primary {
-  border-color: var(--bna-then);
-}
-
-.bna-migration progress {
-  width: 100%;
-  accent-color: var(--bna-then);
-}
-
-.bna-migration__note {
-  margin: 0;
-  color: var(--bna-muted);
-}
-
-/* A header icon whose document has a working blueprint (v1 marked documents with bonuses the same way). */
+/* A header icon whose document has a working blueprint. */
 .bna-active-marker {
-  color: #6ccbae;
-  filter: drop-shadow(0 0 3px rgb(108 203 174 / 90%));
+  color: #63c393;
+  filter: drop-shadow(0 0 3px rgb(99 195 147 / 80%));
 }

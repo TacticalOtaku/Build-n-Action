@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { REACTION_EVENTS, TRIGGER_EVENTS } from "./constants";
+import { REACTION_EVENTS, TRIGGER_EVENTS } from "../data/constants";
 import { defaultsFor } from "./fields";
 import { getResult, hasDefinition } from "./index";
 import { COMMON_RESULT_FIELDS, RESULTS, ROLL_RESULT_TYPES } from "./results";

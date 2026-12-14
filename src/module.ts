@@ -1,26 +1,23 @@
 import "./foundry/styles.css";
-import { MODULE_SCOPE } from "./core/storage/repository";
+import { MODULE_SCOPE } from "./core/data/constants";
 import { createApi, validateIntegrations } from "./foundry/api";
 import { registerHeaderControls } from "./foundry/header";
-import { registerAuraPreviews } from "./foundry/aura-preview";
-import { registerLibrary } from "./foundry/library";
-import { registerMigrationMenu } from "./foundry/migration-app";
-import { loadTraitTrees } from "./foundry/collect";
-import { receiveTrigger, registerPlayHooks } from "./foundry/play";
-import { registerRegionBehavior, registerRegionBehaviorSync } from "./foundry/region-behavior";
-import { registerSettings } from "./foundry/settings";
-import { registerSocket } from "./foundry/socket";
+import { registerAuraPreviews } from "./foundry/play/aura-preview";
+import { registerLibrary } from "./foundry/library/library";
+import { loadTraitTrees } from "./foundry/play/collect";
+import { receiveTrigger, registerPlayHooks } from "./foundry/play/play";
+import { registerRegionBehavior, registerRegionBehaviorSync } from "./foundry/play/region-behavior";
+import { registerSettings } from "./foundry/sync/settings";
+import { registerSocket } from "./foundry/sync/socket";
 import { log } from "./core/log";
 
 const api = createApi();
 
-// v1 hotbar macros call buildNAction.hotbarToggle(uuid); both globals name the same API.
-Object.assign(globalThis, { BuildNAction: api, buildNAction: api });
+Object.assign(globalThis, { BuildNAction: api });
 
 Hooks.once("init", () => {
   registerSettings();
   registerLibrary();
-  registerMigrationMenu();
   registerRegionBehavior();
   registerHeaderControls();
   const module = game.modules.get(MODULE_SCOPE);

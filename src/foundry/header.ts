@@ -1,11 +1,11 @@
-import { read } from "../runtime/read";
-import { carrierKind, documentBlueprints, isDocument, isSuppressed } from "./documents";
+import { read } from "../runtime/facts/read";
+import { carrierKind, documentBlueprints, isDocument, isSuppressed } from "./sync/documents";
 import { canEdit, openEditor } from "./editor/app";
-import { SETTINGS, setting } from "./settings";
+import { SETTINGS, setting } from "./sync/settings";
 import { log } from "../core/log";
 
 const ICON = "fa-solid fa-diagram-project";
-/** Colours the icon while a blueprint on the document works, as v1 marked documents with bonuses. */
+/** Colours the icon while a blueprint on the document works. */
 const ACTIVE_MARKER = "bna-active-marker";
 
 export interface HeaderControl {
@@ -15,7 +15,7 @@ export interface HeaderControl {
   onClick(): void;
 }
 
-/** The documents that carry blueprints and get the control (group actors excluded, as in v1). */
+/** The documents that carry blueprints and get the control (group actors excluded). */
 function carrierOf(application: unknown): FoundryDocument | null {
   const document = read(application, "document");
   if (!isDocument(document) || !carrierKind(document)) return null;
@@ -68,8 +68,10 @@ function addTitleButton(application: unknown, document: FoundryDocument): void {
     event.preventDefault();
     open(document);
   });
-  const toggle = header.querySelector("[data-action='toggleControls']");
-  if (toggle) toggle.before(button);
+  const anchor = header.querySelector(
+    "[data-action='toggleControls'], [data-action='copyUuid'], [data-action='configureSheet'], [data-action='close']",
+  );
+  if (anchor) anchor.before(button);
   else header.append(button);
 }
 

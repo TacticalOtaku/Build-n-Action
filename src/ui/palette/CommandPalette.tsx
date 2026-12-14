@@ -1,10 +1,11 @@
 import { motion } from "motion/react";
 import { Fragment, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import type { BlueprintSource } from "../../core/blueprint/types";
+import type { BlueprintSource } from "../../core/model/blueprint";
 import { resultEvents } from "../../core/graph/upstream";
 import type { PaletteRequest } from "../canvas/BlueprintCanvas";
-import { Icon } from "../icons";
-import { useT } from "../services";
+import { Icon } from "../shared/icons";
+import { useT } from "../shared/services";
+import { useDialogFocus } from "../shared/useDialogFocus";
 import { PALETTE_ITEMS, filterPaletteItems, type PaletteContext, type PaletteItem } from "./palette-items";
 
 const WIDTH = 360;
@@ -26,6 +27,7 @@ export function CommandPalette({ request, blueprint, onPick, onClose }: CommandP
   const t = useT();
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(rootRef, onClose, { trapFocus: false });
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
 

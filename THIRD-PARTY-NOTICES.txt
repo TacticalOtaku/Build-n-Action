@@ -23,6 +23,6 @@ Build-n-Action bundles or incorporates the following third-party open-source com
    - License: ISC
    - Source repository: https://github.com/lucide-icons/lucide
 
-6. Fontsource Geologica & JetBrains Mono (@fontsource-variable/geologica, @fontsource-variable/jetbrains-mono)
-   - License: SIL Open Font License 1.1 (OFL-1.1)
-   - Source repositories: https://github.com/fontsource/font-files
+6. Onest, Unbounded & JetBrains Mono (assets/fonts/*.woff2)
+   - License: SIL Open Font License 1.1 (OFL-1.1), texts bundled alongside fonts in assets/fonts/
+   - Sources: https://github.com/cyrealtype/Onest, https://github.com/googlefonts/Unbounded, https://github.com/JetBrains/JetBrainsMono

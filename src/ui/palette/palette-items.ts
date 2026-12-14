@@ -1,6 +1,6 @@
-import { CONDITION_NODE_TYPE, type EventType, type NodeKind } from "../../core/registry/constants";
+import { CONDITION_NODE_TYPE, type EventType, type NodeKind } from "../../core/data/constants";
 import { EVENTS, RESULTS } from "../../core/registry/index";
-import { normalizeSearch } from "../text-search";
+import { normalizeSearch } from "../shared/text-search";
 
 export interface PaletteItem {
   key: string;

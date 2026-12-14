@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { effectReference, isEffectUuid } from "../../core/facts/types";
-import { asRecord, asString } from "../../core/registry/data";
-import { useHost, useT } from "../services";
+import { effectReference, isEffectUuid } from "../../core/model/facts";
+import { asRecord, asString } from "../../core/data/data";
+import { useHost, useT } from "../shared/services";
 
 /** A source reference, kept separate from effect names and system statuses. */
 export function EffectReferenceInput({

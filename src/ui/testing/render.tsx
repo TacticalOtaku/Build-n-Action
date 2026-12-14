@@ -6,8 +6,8 @@ import type { ChoiceProvider } from "../../core/phrase/formatter";
 import type { Choice, DynamicChoiceSource } from "../../core/registry/fields";
 import en from "../../lang/en.json";
 import ru from "../../lang/ru.json";
-import type { EditorHost } from "../host";
-import { ServicesProvider, createEditorServices, type EditorServices } from "../services";
+import type { EditorHost } from "../../runtime/editor/host-types";
+import { ServicesProvider, createEditorServices, type EditorServices } from "../shared/services";
 
 const CHOICES: Partial<Record<DynamicChoiceSource, Choice[]>> = {
   creatureTypes: [

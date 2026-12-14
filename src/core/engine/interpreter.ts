@@ -1,10 +1,10 @@
-import type { BlueprintNode, BlueprintSource } from "../blueprint/types";
-import type { RollFacts } from "../facts/types";
-import { CONTINUATION_EVENT_BY_PIN, type EventType, type PinId } from "../registry/constants";
-import { asBoolean, asRecord, asString } from "../registry/data";
+import type { BlueprintNode, BlueprintSource } from "../model/blueprint";
+import type { RollFacts } from "../model/facts";
+import { CONTINUATION_EVENT_BY_PIN, type EventType, type PinId } from "../data/constants";
+import { asBoolean, asRecord, asString } from "../data/data";
 import { evaluateCheck, getResult, type CheckEnv } from "../registry/index";
 import { compileBlueprint, type CompiledBlueprint, type CompiledGuard } from "./compile";
-import type { CheckOutcome, Reason } from "./reasons";
+import type { CheckOutcome, Reason } from "../model/reasons";
 
 /** What happened: the event, the outcome pins that fired (["out"] for rolls and signals), the signal name. */
 export interface Trigger {
@@ -55,6 +55,7 @@ export interface ResultIntent {
   data: Readonly<Record<string, unknown>>;
   common: ResultCommon;
   eventNodeId: string;
+  usesCounters?: boolean;
 }
 
 export interface BlueprintRun {
@@ -186,6 +187,7 @@ export function runBlueprint(
       data: path.result.data,
       common,
       eventNodeId: path.event.id,
+      usesCounters: path.usesCounters,
     });
   }
 

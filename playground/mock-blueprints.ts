@@ -1,6 +1,6 @@
 import { createBlueprint, createEdge, createNode } from "../src/core/blueprint/factory";
-import type { BlueprintEdge, BlueprintNode, BlueprintSource } from "../src/core/blueprint/types";
-import type { NodeKind, PinId } from "../src/core/registry/constants";
+import type { BlueprintEdge, BlueprintNode, BlueprintSource } from "../src/core/model/blueprint";
+import type { NodeKind, PinId } from "../src/core/data/constants";
 import { defaultsFor } from "../src/core/registry/fields";
 import { COMMON_RESULT_FIELDS } from "../src/core/registry/index";
 

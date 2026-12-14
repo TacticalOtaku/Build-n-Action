@@ -4,9 +4,9 @@ import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { evaluateCheck, getCheck } from "../../core/registry/index";
 import { rollFacts } from "../../core/testing/facts";
-import type { EffectReference } from "../../core/facts/types";
-import { parseEffectDrop } from "../../runtime/editor-host";
-import type { EditorHost } from "../host";
+import type { EffectReference } from "../../core/model/facts";
+import { parseEffectDrop } from "../../runtime/editor/editor-host";
+import type { EditorHost } from "../../runtime/editor/host-types";
 import { renderWithServices } from "../testing/render";
 import { FieldList } from "./FieldList";
 

@@ -1,7 +1,7 @@
 import { STATIC } from "./choices";
-import type { EventType, PinId } from "./constants";
+import type { EventType, PinId } from "../data/constants";
 import type { FieldSpec, StaticChoice } from "./fields";
-import type { EventDefinition } from "./types";
+import type { EventDefinition } from "../model/schema";
 
 function reachField(modes: readonly StaticChoice[], text = "reach"): FieldSpec {
   return {

@@ -33,6 +33,13 @@ function foundryPackage(): Plugin {
           source: readFileSync(new URL(`./src/lang/${lang}.json`, import.meta.url), "utf8"),
         });
       }
+      for (const file of readdirSync(join(ROOT, "assets", "fonts"))) {
+        this.emitFile({
+          type: "asset",
+          fileName: `assets/fonts/${file}`,
+          source: readFileSync(join(ROOT, "assets", "fonts", file)),
+        });
+      }
     },
   };
 }
@@ -78,8 +85,7 @@ export default defineConfig(({ mode }) => ({
     sourcemap: mode !== "release",
     minify: false,
     target: "es2023",
-    // Fonts ride inside the editor chunk, so no URL has to resolve under /modules/build-n-action/.
-    assetsInlineLimit: () => true,
+    // Fonts live as subsetted .woff2 files under assets/fonts/ (loaded once per page, never duplicated in JS).
     lib: { entry: "src/module.ts", formats: ["es"], fileName: () => "module.mjs", cssFileName: "module" },
     rolldownOptions: {
       output: {

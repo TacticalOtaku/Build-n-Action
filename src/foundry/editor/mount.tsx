@@ -1,23 +1,22 @@
-import geologicaCss from "@fontsource-variable/geologica/full.css?inline";
-import monoCss from "@fontsource-variable/jetbrains-mono/index.css?inline";
 import { StrictMode, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { createBlueprint } from "../../core/blueprint/factory";
-import type { BlueprintSource } from "../../core/blueprint/types";
-import { read } from "../../runtime/read";
+import type { BlueprintSource } from "../../core/model/blueprint";
+import { read } from "../../runtime/facts/read";
 import { Editor } from "../../ui/Editor";
 import { FX_LEVELS, nextFxLevel, type FxLevel } from "../../ui/fx/level";
-import { ServicesProvider, createEditorServices } from "../../ui/services";
+import { ServicesProvider, createEditorServices } from "../../ui/shared/services";
 import baseCss from "../../ui/theme/base.css?inline";
 import editorCss from "../../ui/theme/editor.css?inline";
+import { buildFontFaceCss } from "../../ui/theme/fonts";
 import tokensCss from "../../ui/theme/tokens.css?inline";
 import type { ThemeName } from "../../ui/theme/theme";
-import { removeBlueprint, saveBlueprint } from "../api";
-import { foundryChoices, foundryTranslator } from "../choices";
-import { carrierItem, documentBlueprints, touchesBlueprints } from "../documents";
-import { effectStatus } from "../effects";
-import { CLIENT_SETTINGS, clientSetting, resolveEditorTheme, setClientSetting } from "../settings";
+import { removeBlueprint, saveBlueprint } from "../sync/documents";
+import { foundryChoices, foundryTranslator } from "../play/choices";
+import { carrierItem, documentBlueprints, touchesBlueprints } from "../sync/documents";
+import { effectStatus } from "../library/effects";
+import { CLIENT_SETTINGS, clientSetting, resolveEditorTheme, setClientSetting } from "../sync/settings";
 import { createFoundryHost } from "./host";
 import { log } from "../../core/log";
 
@@ -54,21 +53,28 @@ function selectionStore(initial: string | null) {
 
 type Selection = ReturnType<typeof selectionStore>;
 
-/** @font-face rules are ignored inside shadow roots, so the fonts are declared once on the page. */
+/** @font-face rules are ignored inside shadow roots, so subsetted fonts are declared once on the page. */
 function injectFonts(): void {
   if (globalThis.document.getElementById(FONT_STYLE_ID)) return;
   const style = globalThis.document.createElement("style");
   style.id = FONT_STYLE_ID;
-  style.textContent = `${geologicaCss}\n${monoCss}`;
+  style.textContent = buildFontFaceCss(new URL(/* @vite-ignore */ "../assets/fonts/", import.meta.url).href);
   globalThis.document.head.append(style);
+}
+
+function bodyThemeClass(): ThemeName | null {
+  const classes = globalThis.document.body?.classList;
+  if (classes?.contains("theme-light")) return "light";
+  if (classes?.contains("theme-dark")) return "dark";
+  return null;
 }
 
 function storedTheme(): ThemeName {
   const applications = read(game.settings.get("core", "uiConfig"), "colorScheme.applications");
   return resolveEditorTheme(
-    clientSetting(CLIENT_SETTINGS.editorTheme),
     applications,
-    window.matchMedia("(prefers-color-scheme: light)").matches,
+    bodyThemeClass(),
+    window.matchMedia?.("(prefers-color-scheme: light)")?.matches === true,
   );
 }
 
@@ -100,12 +106,22 @@ function FoundryEditor({
     () => documentBlueprints(carrier).blueprints,
   );
   const [theme, setTheme] = useState<ThemeName>(storedTheme);
-  // Foundry's colour scheme can change while the editor is open; "auto" follows it.
+  // Foundry's colour scheme can change while the editor is open (setting, body class, or system preference).
   useEffect(() => {
+    const sync = () => setTheme(storedTheme());
     const changed = Hooks.on("clientSettingChanged", (key: unknown) => {
-      if (key === "core.uiConfig") setTheme(storedTheme());
+      if (key === "core.uiConfig") sync();
     });
-    return () => Hooks.off("clientSettingChanged", changed);
+    const media = window.matchMedia?.("(prefers-color-scheme: light)");
+    media?.addEventListener?.("change", sync);
+    const observer =
+      typeof MutationObserver !== "undefined" && globalThis.document.body ? new MutationObserver(sync) : null;
+    observer?.observe(globalThis.document.body, { attributes: true, attributeFilter: ["class"] });
+    return () => {
+      Hooks.off("clientSettingChanged", changed);
+      media?.removeEventListener?.("change", sync);
+      observer?.disconnect();
+    };
   }, []);
   const [fxLevel, setFxLevel] = useState<FxLevel>(storedFx);
   const isEffect = carrier.documentName === "ActiveEffect";
@@ -179,11 +195,6 @@ function FoundryEditor({
         initialActiveId={requested.id}
         document={{ label: carrier.name, blueprints, effect, itemCarrier: carrierItem(carrier) !== null }}
         theme={theme}
-        onToggleTheme={() => {
-          const next = theme === "dark" ? "light" : "dark";
-          setTheme(next);
-          remember(CLIENT_SETTINGS.editorTheme, next);
-        }}
         fxLevel={fxLevel}
         onCycleFx={() => {
           const next = nextFxLevel(fxLevel);

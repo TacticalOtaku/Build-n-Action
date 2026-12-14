@@ -1,8 +1,7 @@
 import type { ButtonHTMLAttributes } from "react";
 import type { FxLevel } from "../fx/level";
-import { Icon } from "../icons";
-import { useT } from "../services";
-import type { ThemeName } from "../theme/theme";
+import { Icon } from "../shared/icons";
+import { useT } from "../shared/services";
 
 const FX_LABELS: Record<FxLevel, string> = {
   full: "BNA.UI.Toolbar.fxFull",
@@ -21,8 +20,6 @@ export interface ToolbarProps {
   testing: boolean;
   /** Present only when the host can produce a test run. */
   onToggleTest?: () => void;
-  theme: ThemeName;
-  onToggleTheme(): void;
   fxLevel: FxLevel;
   onCycleFx(): void;
   /** Replays the first-run guide. */
@@ -43,7 +40,6 @@ function Tool({
 
 export function Toolbar(props: ToolbarProps) {
   const t = useT();
-  const themeLabel = props.theme === "dark" ? t("BNA.UI.Toolbar.themeLight") : t("BNA.UI.Toolbar.themeDark");
   return (
     <div className="bna-toolbar" role="toolbar" aria-label={t("BNA.UI.Toolbar.label")}>
       <Tool label={t("BNA.UI.Toolbar.add")} icon="plus" onClick={props.onAdd} />
@@ -65,7 +61,6 @@ export function Toolbar(props: ToolbarProps) {
         </>
       ) : null}
       <span className="bna-toolbar__sep" aria-hidden="true" />
-      <Tool label={themeLabel} icon={props.theme === "dark" ? "sun" : "moon"} onClick={props.onToggleTheme} />
       <Tool
         label={t(FX_LABELS[props.fxLevel])}
         icon="wand-sparkles"

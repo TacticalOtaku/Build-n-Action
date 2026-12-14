@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { BlueprintNode } from "../blueprint/types";
+import type { BlueprintNode } from "../model/blueprint";
 import { makeCondition, makeEdge, makeNode } from "../testing/graph";
 import { canConnect, outputPins, wouldCreateCycle } from "./connections";
 

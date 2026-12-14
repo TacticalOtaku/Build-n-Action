@@ -1,21 +1,26 @@
 import { type ReactNode, useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
-import type { BlueprintNode, BlueprintSource } from "../../core/blueprint/types";
+import type { BlueprintNode, BlueprintSource } from "../../core/model/blueprint";
 import type { BlueprintRun, CheckTrace } from "../../core/engine/interpreter";
-import type { Reason } from "../../core/engine/reasons";
-import type { RollMode } from "../../core/facts/types";
+import type { Reason } from "../../core/model/reasons";
+import type { RollMode } from "../../core/model/facts";
 import type { Translator } from "../../core/i18n";
 import { STATIC } from "../../core/registry/choices";
-import { EVENT_TYPES, type EventType, type NodeKind, type PinId } from "../../core/registry/constants";
-import { asString } from "../../core/registry/data";
+import { EVENT_TYPES, type EventType, type NodeKind, type PinId } from "../../core/data/constants";
+import { asString } from "../../core/data/data";
 import type { ChoiceSpec } from "../../core/registry/fields";
 import { getCheck, getResult } from "../../core/registry/index";
-import type { PhraseFormatter } from "../../core/registry/types";
+import type { PhraseFormatter } from "../../core/model/schema";
 import { nodeTitle } from "../canvas/node-title";
 import type { CanvasTrace, NodeRunStatus } from "../canvas/trace";
-import type { SimulationOption, SimulationRequest, SimulationResult, SimulatorHost } from "../host";
-import { Icon } from "../icons";
+import type {
+  SimulationOption,
+  SimulationRequest,
+  SimulationResult,
+  SimulatorHost,
+} from "../../runtime/editor/host-types";
+import { Icon } from "../shared/icons";
 import { useChoiceOptions } from "../inspector/useChoiceOptions";
-import { useServices, useT } from "../services";
+import { useServices, useT } from "../shared/services";
 
 const ABILITIES = { source: "abilities" } as const;
 const SKILLS = { source: "skills" } as const;

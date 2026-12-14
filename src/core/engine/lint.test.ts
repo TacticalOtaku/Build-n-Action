@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createBlueprint } from "../blueprint/factory";
-import type { BlueprintNode } from "../blueprint/types";
+import type { BlueprintNode } from "../model/blueprint";
 import { makeCondition, makeEdge, makeNode } from "../testing/graph";
 import { blueprintSignals, formulaPaths, lintBlueprint, type LintIssue } from "./lint";
 
@@ -284,18 +284,6 @@ describe("lintBlueprint", () => {
       edges: [makeEdge("ev", "out", "bonus")],
     });
     expect(codes(lintBlueprint(blueprint))).toEqual(["cost-without-optional:bonus"]);
-  });
-
-  it("notes blueprints converted from v1", () => {
-    const blueprint = createBlueprint({
-      nodes: [
-        makeNode("event", "damageRoll", "ev"),
-        makeNode("result", "rollBonus", "bonus", { formula: "1" }),
-      ],
-      edges: [makeEdge("ev", "out", "bonus")],
-      flags: { "build-n-action": { migratedFrom: "1.0.6" } },
-    });
-    expect(lintBlueprint(blueprint)).toEqual([{ code: "migrated", level: "info" }]);
   });
 });
 

@@ -5,7 +5,7 @@ import type {
   ItemFacts,
   RollDetails,
   RollFacts,
-} from "../facts/types";
+} from "../model/facts";
 
 export function creatureFacts(partial: Partial<CreatureFacts> = {}): CreatureFacts {
   return {

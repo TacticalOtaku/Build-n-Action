@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import type { Choice, ChoiceSpec } from "../../core/registry/fields";
-import { useServices } from "../services";
+import { useServices } from "../shared/services";
 
 /** Options for a select or chip list, with module-owned labels translated. */
 export function useChoiceOptions(spec: ChoiceSpec): Choice[] {

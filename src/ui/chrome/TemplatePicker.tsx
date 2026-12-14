@@ -1,20 +1,13 @@
 import { motion } from "motion/react";
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type ChangeEvent,
-  type KeyboardEvent,
-} from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ChangeEvent } from "react";
 import { duplicateBlueprint } from "../../core/blueprint/factory";
-import type { BlueprintSource } from "../../core/blueprint/types";
+import type { BlueprintSource } from "../../core/model/blueprint";
 import { describeBlueprint } from "../../core/phrase/describe";
 import { PRESETS, instantiatePreset } from "../../core/presets/presets";
-import { Icon } from "../icons";
-import { useHost, useServices, useT } from "../services";
-import { matchesSearch } from "../text-search";
+import { Icon } from "../shared/icons";
+import { useHost, useServices, useT } from "../shared/services";
+import { matchesSearch } from "../shared/text-search";
+import { useDialogFocus } from "../shared/useDialogFocus";
 
 const NO_LIBRARY: readonly BlueprintSource[] = [];
 const NO_SUBSCRIPTION = () => () => {};
@@ -50,6 +43,8 @@ export function TemplatePicker({ initialTab, onPick, onClose }: TemplatePickerPr
   const [query, setQuery] = useState("");
   const [confirming, setConfirming] = useState<string | null>(null);
   const [status, setStatus] = useState("");
+  const dialogRef = useRef<HTMLElement>(null);
+  useDialogFocus(dialogRef, onClose);
   const search = useRef<HTMLInputElement>(null);
   const canEdit = !!library?.canEdit();
 
@@ -85,13 +80,6 @@ export function TemplatePicker({ initialTab, onPick, onClose }: TemplatePickerPr
 
   const shown = rows.filter((row) => matchesSearch(query, row.name, row.description, row.sentence));
 
-  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (event.key !== "Escape") return;
-    event.preventDefault();
-    event.stopPropagation();
-    onClose();
-  };
-
   const onImport = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = "";
@@ -117,13 +105,15 @@ export function TemplatePicker({ initialTab, onPick, onClose }: TemplatePickerPr
       }}
     >
       <motion.section
+        ref={dialogRef}
         className="bna-picker"
         role="dialog"
+        aria-modal="true"
         aria-label={t("BNA.UI.Picker.label")}
-        onKeyDown={onKeyDown}
-        initial={{ opacity: 0, scale: 0.97 }}
+        initial={{ opacity: 0, scale: 0.985 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ type: "spring", stiffness: 480, damping: 36 }}
+        exit={{ opacity: 0, scale: 0.985 }}
+        transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
       >
         <header className="bna-picker__head">
           <div className="bna-drawer__tabs" role="tablist">

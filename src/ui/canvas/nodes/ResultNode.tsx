@@ -1,10 +1,10 @@
 import type { NodeProps } from "@xyflow/react";
 import { STATIC } from "../../../core/registry/choices";
-import { asRecord, asString } from "../../../core/registry/data";
-import type { PinId } from "../../../core/registry/constants";
+import { asRecord, asString } from "../../../core/data/data";
+import type { PinId } from "../../../core/data/constants";
 import { getResult } from "../../../core/registry/index";
 import { pickFlavor } from "../../fx/flavors";
-import { useServices, useT } from "../../services";
+import { useServices, useT } from "../../shared/services";
 import type { BnaFlowNode } from "../flow-mapping";
 import { nodeTitle } from "../node-title";
 import { NodeFrame } from "./NodeFrame";

@@ -1,25 +1,19 @@
-import type { BlueprintSource } from "../src/core/blueprint/types";
+import type { BlueprintSource } from "../src/core/model/blueprint";
 import { compileBlueprint } from "../src/core/engine/compile";
 import type { BlueprintEnv, ChainEntry } from "../src/core/engine/interpreter";
-import { passed } from "../src/core/engine/reasons";
-import type { ActivityFacts, ActorFacts, CreatureFacts, ItemFacts, RollFacts } from "../src/core/facts/types";
-import {
-  exportBlueprints,
-  importBlueprints,
-  readLibrary,
-  withLibraryEntry,
-  withoutLibraryEntry,
-} from "../src/core/storage/library";
+import { passed } from "../src/core/model/reasons";
+import type { ActivityFacts, ActorFacts, CreatureFacts, ItemFacts, RollFacts } from "../src/core/model/facts";
+import { exportBlueprints, importBlueprints, readLibrary, updateLibrary } from "../src/core/storage/library";
 import { activityFacts, actorFacts, creatureFacts, itemFacts, rollDetails } from "../src/core/testing/facts";
 import {
   createEditorHost,
   defaultDragData,
   readDroppedBlueprint,
   simulatedRollMode,
-} from "../src/runtime/editor-host";
-import { rollDataPaths } from "../src/runtime/paths";
-import { read } from "../src/runtime/read";
-import type { EditorHost, LibraryHost, SimulationRequest } from "../src/ui/host";
+} from "../src/runtime/editor/editor-host";
+import { rollDataPaths } from "../src/runtime/facts/paths";
+import { read } from "../src/runtime/facts/read";
+import type { EditorHost, LibraryHost, SimulationRequest } from "../src/runtime/editor/host-types";
 
 type Language = "en" | "ru";
 type Name = readonly [en: string, ru: string];
@@ -263,11 +257,11 @@ function createLibrary(): LibraryHost {
   return {
     entries: () => entries,
     canEdit: () => true,
-    add: (blueprint) => Promise.resolve(store(withLibraryEntry(entries, blueprint))),
-    remove: (id) => Promise.resolve(store(withoutLibraryEntry(entries, id))),
+    add: (blueprint) => Promise.resolve(store(updateLibrary(entries, { save: blueprint }))),
+    remove: (id) => Promise.resolve(store(updateLibrary(entries, { removeId: id }))),
     import: (text) => {
       const result = importBlueprints(text);
-      store(result.blueprints.reduce(withLibraryEntry, entries));
+      store(updateLibrary(entries, { saveMany: result.blueprints }));
       return Promise.resolve(result);
     },
     download: (blueprints) => {

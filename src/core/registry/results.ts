@@ -1,9 +1,9 @@
-import { counterName } from "../counters/counters";
+import { counterName } from "../model/blueprint";
 import { STATIC } from "./choices";
-import { REACTION_EVENTS, TRIGGER_EVENTS, type EventType } from "./constants";
-import { asBoolean, asNumber, asRecord, asString, asStrings } from "./data";
+import { REACTION_EVENTS, TRIGGER_EVENTS, type EventType } from "../data/constants";
+import { asBoolean, asNumber, asRecord, asString, asStrings } from "../data/data";
 import type { ChoiceSpec, FieldSpec } from "./fields";
-import type { PhraseFormatter, ResultDefinition } from "./types";
+import type { PhraseFormatter, ResultDefinition } from "../model/schema";
 
 const DIALOG_ROLLS: readonly EventType[] = [
   "attackRoll",

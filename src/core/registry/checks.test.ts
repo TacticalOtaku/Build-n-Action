@@ -10,7 +10,7 @@ import {
 import { CHECKS, CONDITION_NODE_FIELDS } from "./checks";
 import { defaultsFor } from "./fields";
 import { evaluateCheck, getCheck, type CheckEnv } from "./index";
-import { CHECK_CATEGORIES } from "./types";
+import { CHECK_CATEGORIES } from "../model/schema";
 
 const env: CheckEnv = {
   evaluateNumber: (formula) => {

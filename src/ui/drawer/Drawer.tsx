@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
-import { Icon } from "../icons";
-import { useT } from "../services";
+import { Icon } from "../shared/icons";
+import { useT } from "../shared/services";
 
 export type DrawerTab = "test" | "issues";
 
@@ -32,10 +32,11 @@ export function Drawer({ tab, onTab, onClose, issueCount, test, issues }: Drawer
     <motion.section
       className="bna-drawer"
       aria-label={t("BNA.UI.Drawer.label")}
-      initial={{ height: 0 }}
-      animate={{ height: DRAWER_HEIGHT }}
-      exit={{ height: 0 }}
-      transition={{ type: "spring", stiffness: 420, damping: 40 }}
+      style={{ height: DRAWER_HEIGHT }}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 10 }}
+      transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="bna-drawer__bar">
         <div className="bna-drawer__tabs" role="tablist">

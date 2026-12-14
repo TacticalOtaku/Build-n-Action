@@ -15,7 +15,7 @@ export default defineConfig({
           name: "ui",
           include: ["src/**/*.test.tsx"],
           environment: "jsdom",
-          setupFiles: ["src/ui/test-setup.ts"],
+          setupFiles: ["src/ui/testing/setup.ts"],
         },
       },
     ],

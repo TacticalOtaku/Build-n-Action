@@ -1,13 +1,13 @@
 import { useState, type Dispatch } from "react";
 import { createCheck } from "../../core/blueprint/factory";
-import type { BlueprintNode, ConditionCheck } from "../../core/blueprint/types";
-import type { EventType } from "../../core/registry/constants";
+import type { BlueprintNode, ConditionCheck } from "../../core/model/blueprint";
+import type { EventType } from "../../core/data/constants";
 import { CHECKS, CONDITION_NODE_FIELDS, getCheck } from "../../core/registry/index";
-import { CHECK_CATEGORIES, type CheckDefinition } from "../../core/registry/types";
-import { Icon } from "../icons";
-import { useServices, useT } from "../services";
+import { CHECK_CATEGORIES, type CheckDefinition } from "../../core/model/schema";
+import { Icon } from "../shared/icons";
+import { useServices, useT } from "../shared/services";
 import type { EditorAction } from "../state/editor-state";
-import { normalizeSearch } from "../text-search";
+import { normalizeSearch } from "../shared/text-search";
 import { FieldList } from "./FieldList";
 
 /** Checks offered in the picker: "only this item" is the condition's own tick now; old blueprints keep the check. */

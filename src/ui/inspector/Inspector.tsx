@@ -1,12 +1,12 @@
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useMemo, useState, type Dispatch } from "react";
-import type { BlueprintNode, BlueprintSource } from "../../core/blueprint/types";
+import type { BlueprintNode, BlueprintSource } from "../../core/model/blueprint";
 import { upstreamEvents } from "../../core/graph/upstream";
-import type { EventType, NodeKind } from "../../core/registry/constants";
-import { asRecord } from "../../core/registry/data";
+import type { EventType, NodeKind } from "../../core/data/constants";
+import { asRecord } from "../../core/data/data";
 import { COMMON_RESULT_FIELDS, getEvent, getResult } from "../../core/registry/index";
-import { Icon } from "../icons";
-import { useHost, useT } from "../services";
+import { Icon } from "../shared/icons";
+import { useHost, useT } from "../shared/services";
 import type { EditorAction } from "../state/editor-state";
 import { ChecksEditor } from "./ChecksEditor";
 import { CounterNames, FieldList } from "./FieldList";
@@ -66,38 +66,35 @@ export function Inspector({ blueprint, selection, dispatch, itemCarrier = false 
   return (
     <CounterNames.Provider value={counterNames}>
       <aside className="bna-inspector" aria-label={t("BNA.UI.Inspector.label")} data-coach="inspector">
-        <AnimatePresence mode="wait" initial={false}>
-          {node ? (
-            <motion.div
-              key={node.id}
-              className="bna-inspector__body"
-              initial={{ opacity: 0, x: 8 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.16, ease: [0.2, 0.7, 0.2, 1] }}
-            >
-              <NodeInspector
-                node={node}
-                upstream={upstream}
-                dispatch={dispatch}
-                itemCarrier={itemCarrier}
-                helpOpen={helpOpen}
-                onToggleHelp={() => setHelpOpen((open) => !open)}
-              />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="empty"
-              className="bna-inspector__empty"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-            >
-              <h2>{t("BNA.UI.Inspector.emptyTitle")}</h2>
-              <p>{t("BNA.UI.Inspector.emptyBody")}</p>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {node ? (
+          <motion.div
+            key={node.id}
+            className="bna-inspector__body"
+            initial={{ opacity: 0, x: 6 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <NodeInspector
+              node={node}
+              upstream={upstream}
+              dispatch={dispatch}
+              itemCarrier={itemCarrier}
+              helpOpen={helpOpen}
+              onToggleHelp={() => setHelpOpen((open) => !open)}
+            />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="empty"
+            className="bna-inspector__empty"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.12 }}
+          >
+            <h2>{t("BNA.UI.Inspector.emptyTitle")}</h2>
+            <p>{t("BNA.UI.Inspector.emptyBody")}</p>
+          </motion.div>
+        )}
       </aside>
     </CounterNames.Provider>
   );

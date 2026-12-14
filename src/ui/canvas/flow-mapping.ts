@@ -1,6 +1,6 @@
 import type { Edge, Node } from "@xyflow/react";
-import type { BlueprintEdge, BlueprintNode, BlueprintSource } from "../../core/blueprint/types";
-import type { NodeKind, PinId } from "../../core/registry/constants";
+import type { BlueprintEdge, BlueprintNode, BlueprintSource } from "../../core/model/blueprint";
+import type { NodeKind, PinId } from "../../core/data/constants";
 import type { NodeLint } from "../lint/lint-view";
 import type { CanvasTrace, NodeRunStatus } from "./trace";
 

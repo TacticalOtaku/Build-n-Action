@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import type { NodeProps } from "@xyflow/react";
 import { describe, expect, it } from "vitest";
 import { makeCondition, makeNode } from "../../../core/testing/graph";
-import type { BlueprintNode } from "../../../core/blueprint/types";
+import type { BlueprintNode } from "../../../core/model/blueprint";
 import { renderWithServices } from "../../testing/render";
 import type { BnaFlowNode } from "../flow-mapping";
 import type { NodeLint } from "../../lint/lint-view";

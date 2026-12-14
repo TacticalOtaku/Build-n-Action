@@ -1,25 +1,23 @@
 import { createBlueprint, duplicateBlueprint } from "../core/blueprint/factory";
-import { randomId } from "../core/blueprint/ids";
-import type { BlueprintSource } from "../core/blueprint/types";
+import { randomId } from "../core/ids/ids";
+import type { BlueprintSource } from "../core/model/blueprint";
 import { validateBlueprintSource } from "../core/blueprint/validate";
 import { compileBlueprint, type CompiledBlueprint } from "../core/engine/compile";
-import type { EventType, PinId } from "../core/registry/constants";
-import { asRecord } from "../core/registry/data";
-import { blueprintUuid } from "../core/storage/repository";
-import type { SimulationResult } from "../ui/host";
+import type { EventType, PinId } from "../core/data/constants";
+import { asRecord } from "../core/data/data";
+import { blueprintUuid } from "../core/ids/ids";
+import type { SimulationResult } from "../runtime/editor/host-types";
 import {
   blueprintFromUuid,
   blueprintFromUuidSync,
   documentBlueprints,
   removeBlueprint,
   saveBlueprint,
-} from "./documents";
+} from "./sync/documents";
 import { openEditor } from "./editor/app";
 import { simulate } from "./editor/host";
-import { createLibraryApi } from "./library";
-import { deleteBackups, migrationPacks, runMigration, scanMigration } from "./migration";
-import { MigrationApp } from "./migration-app";
-import { recentRolls } from "./play";
+import { createLibraryApi } from "./library/library";
+import { recentRolls } from "./play/play";
 import { log } from "../core/log";
 
 export {
@@ -28,11 +26,11 @@ export {
   removeBlueprint,
   saveBlueprint,
   type FoundBlueprint,
-} from "./documents";
+} from "./sync/documents";
 
 const INTEGRATIONS = {
-  "midi-qol": { label: "Midi QOL", minimum: "14.0.12" },
-  dae: { label: "DAE", minimum: "14.0.14" },
+  "midi-qol": { label: "Midi QOL", minimum: "14.7.0" },
+  dae: { label: "DAE", minimum: "14.6.11" },
 } as const;
 
 export interface IntegrationState {
@@ -63,7 +61,7 @@ export function validateIntegrations(): void {
   }
 }
 
-/** Turn a blueprint on or off (also what v1 hotbar macros call). */
+/** Turn a blueprint on or off. */
 export async function toggleBlueprint(uuid: string): Promise<boolean | null> {
   const found = await blueprintFromUuid(uuid);
   if (!found) {
@@ -160,14 +158,6 @@ export function createApi() {
     },
     openEditor,
     library: createLibraryApi(),
-    migration: {
-      packs: migrationPacks,
-      scan: scanMigration,
-      run: runMigration,
-      deleteBackups,
-      open: () => new MigrationApp().render({ force: true }),
-    },
-    hotbarToggle: toggleBlueprint,
     fromUuid: blueprintFromUuid,
     fromUuidSync: blueprintFromUuidSync,
     getIntegrationStatus,

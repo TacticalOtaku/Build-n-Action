@@ -1,5 +1,33 @@
 # Changelog
 
+## 3.0.0
+
+### Breaking Changes
+
+- **Platform requirements raised**: updated the module floor and verification targets to Foundry VTT `14.369–14.371` and D&D 5e `6.1.0–6.1.2`.
+- **Legacy 1.x code and migration removed**: removed `flags.build-n-action.bonuses` readers, the migration wizard (`api.migration`, `MigrationApp`), `api.hotbarToggle`, the lowercase `globalThis.buildNAction` alias, `Migration` settings/localization keys, and pre-2.3 array rider conversions. Worlds migrating from `1.x` should run migration in `2.5.0` before updating to `3.0.0`.
+- **Automatic Foundry theme tracking**: removed the manual Light/Dark theme button and stored `editorTheme` override; the editor now follows Foundry's application color scheme (`core.uiConfig`, `.theme-light` / `.theme-dark`) and system preferences automatically.
+
+### Changed & Fixed
+
+- **Measured template Regions (`dnd5e 6.1.2`)**: updated template placement (`dnd5e.createMeasuredTemplate`), template carrier ownership (`flags.dnd5e.item`, `flags.dnd5e.activity`, `flags.dnd5e.origin`), suppression, and token overlap detection (`token.document.regions`) for Foundry v14 Region-backed templates.
+- **Chat message and proficiency updates (`dnd5e 6.1.2`)**: updated `ChatMessage5e` origin resolution (`system.origin` / `getOriginatingMessage()`), `message.type` checks, `check.prof.multiplier` / `save.prof.multiplier` paths, and `MovementField` / `SensesField` roll-data shims (`movement.speeds` and `senses.ranges`).
+- **Updated integrations**: aligned version gates and sheet header selectors with **Midi QOL** (`14.7.0+`, tested with `14.7.3`), **DAE** (`14.6.11+`, tested with `14.6.12`), and **Tidy 5e Sheet** (`15.2.0`).
+- **Modular architecture**: split wide directories and decoupled circular dependencies across `core/`, `runtime/`, and `foundry/` behind clean module boundaries (`runtime/editor/host-types.ts`, `core/data/`, `core/ids/`, `core/model/`, `foundry/sync/`, `foundry/play/`, `foundry/library/`, `foundry/editor/`).
+
+### Performance
+
+- **Lazy roll data and facts**: `makeRoller` now computes actor/item/activity `rollData` and `spellLevel` on demand, and `buildRollFacts` defers heavy `allApplicableEffects`, `armor`, `creatureTypes`, `languages`, and `spellSlots` scans until read by a matching blueprint.
+- **Faster candidate filtering and aura bounds**: `collect` skips documents without stored blueprints before suppression checks, filters foreign token/template blueprints by required `reach.mode`, and checks an O(1) axis-aligned bounding box before building PIXI/sweep aura polygons.
+- **Lower update overhead and lighter editor bundle**: `usesCounters` is determined at blueprint compile time without `JSON.stringify`, actor limit usages commit in a single `actor.update`, reminder messages dispatch via `Promise.all`, and `elkjs` loads only when invoking auto-layout.
+- **UI & canvas throttling**: `FlavorField` pauses when `.performance-low` or `prefers-reduced-motion` is active and caps reduced FX rendering to ~20 fps; `BlueprintList` memoizes summary phrases separately from search filtering, and `TitleBlock` compares counter snapshots structurally.
+
+### UI & UX
+
+- **Obsidian & Warm Parchment design system**: adopted the editorial monochrome Obsidian dark and Warm Parchment light palettes across editor and roll-panel styles, verified for WCAG AA contrast (`>= 4.5:1`) across all surfaces and text roles.
+- **Local subsetted typography**: replaced bundled Fontsource base64 blobs with subsetted `.woff2` files for **Onest**, **Unbounded**, and **JetBrains Mono** (`cyrillic-ext`, `cyrillic`, `latin-ext`, `latin`), reducing the editor script chunk size.
+- **Integrated header bar and responsive layout**: moved `.bna-stamp` off the canvas corner into an integrated top header bar, added `@container bna-window` breakpoints (`1024px`, `820px`, `680px`), removed blocking `Inspector` / layout-thrashing `Drawer` transitions, enforced `>= 24px` interactive hit targets, and added Tab trapping and focus restoration to modal dialogs.
+
 ## 2.5.0
 
 ### Added

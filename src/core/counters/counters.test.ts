@@ -1,19 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { createBlueprint } from "../blueprint/factory";
+import { counterName } from "../model/blueprint";
+import { mapStringsDeep } from "../data/data";
 import { makeCondition, makeEdge, makeNode } from "../testing/graph";
 import {
-  counterDef,
-  counterKey,
-  counterName,
+  blueprintCounterRows,
+  buildCounterLookups,
   counterResets,
-  counterValue,
-  formulaScope,
+  counterTarget,
   nextCounterValue,
   readCounterStore,
-  resetsOn,
   substituteCounters,
-  substituteDeep,
-  usedCounters,
 } from "./counters";
 
 const rage = { name: "rage", min: 0, max: 3, initial: 0, reset: "longRest" } as const;
@@ -26,32 +23,16 @@ const blueprint = {
   counters: [{ name: "hits", min: 0, max: null, initial: 0, reset: "turnStart" as const }],
 };
 
-describe("counter names and keys", () => {
+describe("counter names and targets", () => {
   it("normalizes names into safe keys", () => {
     expect(counterName("  Ярость ")).toBe("ярость");
     expect(counterName("Curse  stacks.v2")).toBe("curse_stacks_v2");
   });
 
   it("keys shared counters by name and blueprint counters by blueprint", () => {
-    expect(counterKey("actor", "rage", "aB3dE5gH7jK9mN1p")).toBe("rage");
-    expect(counterKey("blueprint", "hits", "aB3dE5gH7jK9mN1p")).toBe("aB3dE5gH7jK9mN1p:hits");
-  });
-});
-
-describe("counter values", () => {
-  it("reads stored values, else the initial value, else 0", () => {
-    expect(counterValue(store, "actor", "rage", blueprint)).toBe(2);
-    expect(counterValue(store, "blueprint", "hits", blueprint)).toBe(1);
-    expect(counterValue(store, "actor", "unknown", blueprint)).toBe(0);
-    expect(counterValue(readCounterStore({ defs: { ki: { initial: 4 } } }), "actor", "ki", blueprint)).toBe(
-      4,
-    );
-  });
-
-  it("finds definitions of both kinds, with defaults for unknown names", () => {
-    expect(counterDef(store, "actor", "rage", blueprint)).toEqual(rage);
-    expect(counterDef(store, "blueprint", "hits", blueprint).reset).toBe("turnStart");
-    expect(counterDef(store, "actor", "nope", blueprint)).toEqual({
+    expect(counterTarget(store, "actor", "rage", blueprint)).toEqual({ key: "rage", def: rage });
+    expect(counterTarget(store, "blueprint", "hits", blueprint).key).toBe("aB3dE5gH7jK9mN1p:hits");
+    expect(counterTarget(store, "actor", "nope", blueprint).def).toEqual({
       name: "nope",
       min: 0,
       max: null,
@@ -59,10 +40,17 @@ describe("counter values", () => {
       reset: "manual",
     });
   });
+});
 
-  it("looks up formula names in the blueprint first, then shared", () => {
-    expect(formulaScope(store, "hits", blueprint)).toBe("blueprint");
-    expect(formulaScope(store, "rage", blueprint)).toBe("actor");
+describe("counter values and lookups", () => {
+  it("reads stored values, else the initial value, else 0, resolving formula scopes", () => {
+    const lookups = buildCounterLookups(store, null, blueprint);
+    expect(lookups.self("rage")).toBe(2);
+    expect(lookups.self("hits")).toBe(1);
+    expect(lookups.self("unknown")).toBe(0);
+    expect(
+      buildCounterLookups(readCounterStore({ defs: { ki: { initial: 4 } } }), null, blueprint).self("ki"),
+    ).toBe(4);
   });
 
   it("adds, subtracts, sets and resets within the limits", () => {
@@ -75,15 +63,13 @@ describe("counter values", () => {
 });
 
 describe("counter resets", () => {
-  it("resets short-rest counters on both rests", () => {
-    expect(resetsOn("shortRest", "shortRest")).toBe(true);
-    expect(resetsOn("longRest", "shortRest")).toBe(true);
-    expect(resetsOn("shortRest", "longRest")).toBe(false);
-    expect(resetsOn("turnStart", "turnStart")).toBe(true);
-    expect(resetsOn("longRest", "manual")).toBe(false);
-  });
-
-  it("lists the values a rest or a turn resets", () => {
+  it("lists the values a rest or a turn resets, including short-rest counters on long rests", () => {
+    const shortStore = readCounterStore({
+      defs: { ki: { name: "ki", min: 0, max: 5, initial: 5, reset: "shortRest" } },
+    });
+    expect(counterResets(shortStore, [blueprint], "shortRest")).toEqual({ ki: 5 });
+    expect(counterResets(shortStore, [blueprint], "longRest")).toEqual({ ki: 5 });
+    expect(counterResets(store, [blueprint], "shortRest")).toEqual({});
     expect(counterResets(store, [blueprint], "longRest")).toEqual({ rage: 0 });
     expect(counterResets(store, [blueprint], "turnStart")).toEqual({ "aB3dE5gH7jK9mN1p:hits": 0 });
   });
@@ -102,15 +88,15 @@ describe("formulas", () => {
 
   it("replaces inside nested data", () => {
     expect(
-      substituteDeep({ a: "@counters.x", b: [{ c: "@counters.x + 1" }], n: 3 }, (text) =>
+      mapStringsDeep({ a: "@counters.x", b: [{ c: "@counters.x + 1" }], n: 3 }, (text) =>
         text.replace("@counters.x", "7"),
       ),
     ).toEqual({ a: "7", b: [{ c: "7 + 1" }], n: 3 });
   });
 });
 
-describe("usedCounters", () => {
-  it("lists counters from nodes and formulas once", () => {
+describe("blueprintCounterRows", () => {
+  it("lists counters from nodes and formulas once with their current values", () => {
     const source = createBlueprint({
       id: "aB3dE5gH7jK9mN1p",
       counters: [{ name: "hits", min: 0, max: null, initial: 0, reset: "turnStart" }],
@@ -134,9 +120,9 @@ describe("usedCounters", () => {
       ],
       edges: [makeEdge("ev", "hit", "if"), makeEdge("if", "yes", "add")],
     });
-    expect(usedCounters(source)).toEqual([
-      { name: "rage", scope: "actor" },
-      { name: "hits", scope: "blueprint" },
+    expect(blueprintCounterRows(store, source)).toEqual([
+      { name: "rage", scope: "actor", value: 2 },
+      { name: "hits", scope: "blueprint", value: 1 },
     ]);
   });
 });

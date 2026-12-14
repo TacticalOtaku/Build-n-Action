@@ -1,10 +1,10 @@
 import { STATIC } from "./choices";
 import { CHECKS, CONDITION_NODE_FIELDS } from "./checks";
-import { CONTINUATION_EVENTS, NODE_KINDS, PIN_IDS } from "./constants";
+import { CONTINUATION_EVENTS, NODE_KINDS, PIN_IDS } from "../data/constants";
 import { EVENTS } from "./events";
 import { walkFields, type FieldSpec } from "./fields";
 import { COMMON_RESULT_FIELDS, RESULTS } from "./results";
-import { CHECK_CATEGORIES, RESULT_CATEGORIES, type EventPhase } from "./types";
+import { CHECK_CATEGORIES, RESULT_CATEGORIES, type EventPhase } from "../model/schema";
 
 const EVENT_PHASES: readonly EventPhase[] = ["pre", "post", "signal", "trigger"];
 const NODE_TEXT = ["Label", "Summary", "Help"] as const;

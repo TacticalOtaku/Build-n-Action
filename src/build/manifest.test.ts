@@ -4,12 +4,12 @@ import { createManifest, MODULE_VERSION } from "./manifest";
 describe("createManifest", () => {
   const manifest = createManifest();
 
-  it("describes the 2.0 package for Foundry 14.367 and dnd5e 5.3.3", () => {
+  it("describes the 3.0 package for Foundry 14.371 and dnd5e 6.1.2", () => {
     expect(manifest).toMatchObject({
       id: "build-n-action",
       version: MODULE_VERSION,
       authors: [{ name: "TacticalOtaku", url: "https://github.com/TacticalOtaku" }],
-      compatibility: { minimum: "14.367", verified: "14.367" },
+      compatibility: { minimum: "14.369", verified: "14.371" },
       esmodules: ["module.mjs"],
       styles: ["module.css"],
       manifest: "https://github.com/TacticalOtaku/Build-n-Action/releases/latest/download/module.json",
@@ -37,14 +37,14 @@ describe("createManifest", () => {
       },
     ]);
     expect(manifest.relationships.systems).toEqual([
-      { id: "dnd5e", type: "system", compatibility: { minimum: "5.3.3", verified: "5.3.3" } },
+      { id: "dnd5e", type: "system", compatibility: { minimum: "6.1.0", verified: "6.1.2" } },
     ]);
   });
 
-  it("recommends Midi QOL 14.0.12 and DAE 14.0.14", () => {
+  it("recommends Midi QOL 14.7.3 and DAE 14.6.12", () => {
     expect(manifest.relationships.recommends).toEqual([
-      { id: "midi-qol", type: "module", compatibility: { minimum: "14.0.12", verified: "14.0.12" } },
-      { id: "dae", type: "module", compatibility: { minimum: "14.0.14", verified: "14.0.14" } },
+      { id: "midi-qol", type: "module", compatibility: { minimum: "14.7.0", verified: "14.7.3" } },
+      { id: "dae", type: "module", compatibility: { minimum: "14.6.11", verified: "14.6.12" } },
     ]);
   });
 

@@ -1,8 +1,12 @@
-import type { BlueprintNode, BlueprintSource, ConditionCheck } from "../blueprint/types";
-import { counterName } from "../counters/counters";
+import {
+  counterName,
+  type BlueprintNode,
+  type BlueprintSource,
+  type ConditionCheck,
+} from "../model/blueprint";
 import { upstreamEvents } from "../graph/upstream";
-import { CONTINUATION_EVENTS, TRIGGER_EVENTS, type EventType } from "../registry/constants";
-import { asRecord, asString } from "../registry/data";
+import { CONTINUATION_EVENTS, TRIGGER_EVENTS, type EventType } from "../data/constants";
+import { asRecord, asString } from "../data/data";
 import { collectFormulaFields } from "../registry/fields";
 import { COMMON_RESULT_FIELDS, getCheck, getEvent, getResult } from "../registry/index";
 import { compileBlueprint } from "./compile";
@@ -21,7 +25,6 @@ export const LINT_CODES = [
   "optional-on-trigger",
   "region-event-off-region",
   "counter-unknown",
-  "migrated",
 ] as const;
 
 export type LintCode = (typeof LINT_CODES)[number];
@@ -66,7 +69,6 @@ const LEVELS: Record<LintCode, LintLevel> = {
   "optional-on-trigger": "warning",
   "region-event-off-region": "warning",
   "counter-unknown": "warning",
-  migrated: "info",
 };
 
 /** Roll-data paths (without "@") referenced by a formula. */
@@ -94,8 +96,6 @@ export function lintBlueprint(blueprint: BlueprintSource, env: LintEnv = {}): Li
     issues.push({ code, level: LEVELS[code], ...extra });
   };
   const compiled = compileBlueprint(blueprint);
-
-  if (asRecord(blueprint.flags["build-n-action"]).migratedFrom) report("migrated");
 
   // Wiring.
   const incoming = new Set(blueprint.edges.map((edge) => edge.target));

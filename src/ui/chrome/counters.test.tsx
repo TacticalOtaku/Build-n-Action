@@ -2,8 +2,8 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { createBlueprint } from "../../core/blueprint/factory";
-import type { CounterDef } from "../../core/blueprint/types";
-import type { CountersHost } from "../host";
+import type { CounterDef } from "../../core/model/blueprint";
+import type { CountersHost } from "../../runtime/editor/host-types";
 import { renderWithServices } from "../testing/render";
 import { TitleBlock } from "./TitleBlock";
 

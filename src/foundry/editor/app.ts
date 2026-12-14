@@ -1,5 +1,5 @@
-import { carrierKind } from "../documents";
-import { SETTINGS, setting } from "../settings";
+import { carrierKind } from "../sync/documents";
+import { SETTINGS, setting } from "../sync/settings";
 import type { MountedEditor } from "./mount";
 import { log } from "../../core/log";
 

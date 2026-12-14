@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createBlueprint, createCheck, createEdge, createNode, duplicateBlueprint } from "./factory";
-import { isValidId } from "./ids";
-import { DEFAULT_BLUEPRINT_IMG } from "./types";
+import { isValidId } from "../ids/ids";
+import { DEFAULT_BLUEPRINT_IMG } from "../model/blueprint";
 
 describe("createBlueprint", () => {
   it("fills every field with a default", () => {
@@ -85,7 +85,7 @@ describe("duplicateBlueprint", () => {
       name: "Hex",
       sort: 3,
       nodes: [createNode("event", "damageRoll")],
-      flags: { "build-n-action": { legacyId: "old" }, other: { keep: true } },
+      flags: { "build-n-action": { note: "internal" }, other: { keep: true } },
     });
     const copy = duplicateBlueprint(source, "Hex (copy)");
     expect(copy.id).not.toBe(source.id);

@@ -1,18 +1,18 @@
 import "../src/ui/theme/base.css";
-import "../src/ui/theme/fonts";
+import "../src/ui/theme/fonts.css";
 import "../src/ui/theme/tokens.css";
 import "../src/ui/theme/editor.css";
 import "./playground.css";
 import { StrictMode, useCallback, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { createBlueprint } from "../src/core/blueprint/factory";
-import type { BlueprintSource } from "../src/core/blueprint/types";
+import type { BlueprintSource } from "../src/core/model/blueprint";
 import { createTranslator } from "../src/core/i18n";
 import en from "../src/lang/en.json";
 import ru from "../src/lang/ru.json";
 import { Editor } from "../src/ui/Editor";
 import { FX_LEVELS, nextFxLevel, type FxLevel } from "../src/ui/fx/level";
-import { ServicesProvider, createEditorServices } from "../src/ui/services";
+import { ServicesProvider, createEditorServices } from "../src/ui/shared/services";
 import type { ThemeName } from "../src/ui/theme/theme";
 import { createPlaygroundHost } from "./host";
 import { createMockChoices } from "./mock-choices";
@@ -101,6 +101,17 @@ function App() {
             : "Editor playground. Right-click the canvas or press Space to add a node."}
         </span>
         <div className="playground__langs">
+          <button
+            type="button"
+            aria-pressed={theme === "light"}
+            onClick={() => {
+              const next = theme === "dark" ? "light" : "dark";
+              setTheme(next);
+              writePreference("bna.theme", next);
+            }}
+          >
+            {theme === "dark" ? "Obsidian" : "Parchment"}
+          </button>
           {(["ru", "en"] as const).map((option) => (
             <button
               key={option}
@@ -122,11 +133,6 @@ function App() {
             itemCarrier: true,
           }}
           theme={theme}
-          onToggleTheme={() => {
-            const next = theme === "dark" ? "light" : "dark";
-            setTheme(next);
-            writePreference("bna.theme", next);
-          }}
           fxLevel={fxLevel}
           onCycleFx={() => {
             const next = nextFxLevel(fxLevel);

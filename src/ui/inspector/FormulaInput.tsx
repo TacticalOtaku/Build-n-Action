@@ -1,5 +1,5 @@
 import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { useHost, useT } from "../services";
+import { useHost, useT } from "../shared/services";
 import { insertPath, matchPaths, tokenAt } from "./formula-tokens";
 
 export interface FormulaInputProps {

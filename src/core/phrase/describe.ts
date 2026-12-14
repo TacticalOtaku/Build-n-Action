@@ -1,9 +1,9 @@
-import type { BlueprintGraph, BlueprintNode, ConditionNodeData } from "../blueprint/types";
+import type { BlueprintGraph, BlueprintNode, ConditionNodeData } from "../model/blueprint";
 import { enumeratePaths, type Guard } from "../graph/paths";
 import { STATIC } from "../registry/choices";
-import { asRecord, asString } from "../registry/data";
+import { asRecord, asString } from "../data/data";
 import { getCheck, getEvent, getResult } from "../registry/index";
-import type { PhraseFormatter } from "../registry/types";
+import type { PhraseFormatter } from "../model/schema";
 
 const DISPOSITION_KEYS: Record<string, string> = { "2": "any", "1": "ally", "-1": "enemy" };
 

@@ -1,5 +1,5 @@
 /** Version used by the built package and the generated root module.json. */
-export const MODULE_VERSION = "2.5.0";
+export const MODULE_VERSION = "3.0.0";
 
 const REPOSITORY = "https://github.com/TacticalOtaku/Build-n-Action";
 const SCREENSHOTS_BASE =
@@ -13,14 +13,14 @@ export function createManifest(version = MODULE_VERSION) {
     description: "Blueprints: When → If → Then graphs that change rolls and react to their outcome.",
     version,
     authors: [{ name: "TacticalOtaku", url: "https://github.com/TacticalOtaku" }],
-    compatibility: { minimum: "14.367", verified: "14.367", maximum: "14" },
+    compatibility: { minimum: "14.369", verified: "14.371", maximum: "14" },
     esmodules: ["module.mjs"],
     styles: ["module.css"],
     relationships: {
-      systems: [{ id: "dnd5e", type: "system", compatibility: { minimum: "5.3.3", verified: "5.3.3" } }],
+      systems: [{ id: "dnd5e", type: "system", compatibility: { minimum: "6.1.0", verified: "6.1.2" } }],
       recommends: [
-        { id: "midi-qol", type: "module", compatibility: { minimum: "14.0.12", verified: "14.0.12" } },
-        { id: "dae", type: "module", compatibility: { minimum: "14.0.14", verified: "14.0.14" } },
+        { id: "midi-qol", type: "module", compatibility: { minimum: "14.7.0", verified: "14.7.3" } },
+        { id: "dae", type: "module", compatibility: { minimum: "14.6.11", verified: "14.6.12" } },
       ],
     },
     languages: [

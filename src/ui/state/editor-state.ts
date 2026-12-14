@@ -1,14 +1,14 @@
 import { createEdge } from "../../core/blueprint/factory";
-import { randomId } from "../../core/blueprint/ids";
+import { randomId } from "../../core/ids/ids";
 import type {
   BlueprintNode,
   BlueprintSource,
   ConditionCheck,
   CounterDef,
   Position,
-} from "../../core/blueprint/types";
+} from "../../core/model/blueprint";
 import { canConnect, outputPins } from "../../core/graph/connections";
-import type { PinId } from "../../core/registry/constants";
+import type { PinId } from "../../core/data/constants";
 
 /** A copy of `target` with the value at `path` replaced; untouched branches keep their identity. */
 export function setIn<T>(target: T, path: readonly string[], value: unknown): T {

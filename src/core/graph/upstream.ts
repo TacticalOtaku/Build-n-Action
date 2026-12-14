@@ -1,5 +1,5 @@
-import type { BlueprintGraph } from "../blueprint/types";
-import { CONTINUATION_EVENT_BY_PIN, type EventType, type PinId } from "../registry/constants";
+import type { BlueprintGraph } from "../model/blueprint";
+import { CONTINUATION_EVENT_BY_PIN, type EventType, type PinId } from "../data/constants";
 
 /**
  * Event types whose chains can reach a node, found by walking wires backwards. Used to offer

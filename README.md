@@ -10,8 +10,8 @@ Build node graphs that modify rolls before they happen (bonuses, advantage/disad
 
 [![Release](https://img.shields.io/github/v/release/TacticalOtaku/Build-n-Action?style=flat-square&label=Release&color=b8860b)](https://github.com/TacticalOtaku/Build-n-Action/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/TacticalOtaku/Build-n-Action/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/TacticalOtaku/Build-n-Action/actions/workflows/ci.yml)
-[![Foundry VTT](https://img.shields.io/badge/Foundry_VTT-v14_%2814.367%29-ff6400?style=flat-square)](https://foundryvtt.com/)
-[![D&D 5e](https://img.shields.io/badge/D%26D_5e-5.3.3%2B-c62828?style=flat-square)](https://github.com/foundryvtt/dnd5e)
+[![Foundry VTT](https://img.shields.io/badge/Foundry_VTT-v14_%2814.371%29-ff6400?style=flat-square)](https://foundryvtt.com/)
+[![D&D 5e](https://img.shields.io/badge/D%26D_5e-6.1.0%2B-c62828?style=flat-square)](https://github.com/foundryvtt/dnd5e)
 [![Languages](https://img.shields.io/badge/Languages-EN_%7C_RU-2e7d32?style=flat-square)](src/lang/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-3b82f6?style=flat-square)](LICENSE)
 
@@ -29,7 +29,7 @@ In Foundry VTT (**Setup → Add-on Modules → Install Module**), paste the **Ma
 https://github.com/TacticalOtaku/Build-n-Action/releases/latest/download/module.json
 ```
 
-**Requirements:** Foundry VTT **14.367+** (maximum `14`), D&D 5e **`5.3.3+`**. Optional integrations: **Midi QOL** (`14.0.12+`) and **DAE** (`14.0.14+`).  
+**Requirements:** Foundry VTT **14.369+** (verified on `14.371`, maximum `14`), D&D 5e **`6.1.0+`** (verified on `6.1.2`). Optional integrations: **Midi QOL** (`14.7.0+`), **DAE** (`14.6.11+`), and **Tidy 5e Sheet** (`15.2.0`).  
 **Manual install:** Download `build-n-action-v<version>.zip` from [GitHub Releases](https://github.com/TacticalOtaku/Build-n-Action/releases/latest) and extract it into `Data/modules/build-n-action`.
 
 > [!NOTE]
@@ -49,7 +49,7 @@ https://github.com/TacticalOtaku/Build-n-Action/releases/latest/download/module.
 
 1. **Open the editor:** Open an actor, item, effect, or region sheet and choose **Build-n-Action** in its header menu (its icon lights up while a blueprint on the document works). Enabling _Show the Build-n-Action button in the title bar_ adds a title-bar shortcut.
 2. **Create a blueprint:** Choose **From a template** for one of the 14 D&D 5e presets, or **New blueprint** for an empty graph.
-3. **Build the chain:** Press **Space** on the canvas to add a node and drag from a pin to wire it — an event (**When**) leads through optional conditions (**If**) to results (**Then**), while the title block reads the chain back as a sentence.
+3. **Build the chain:** Press **Space** on the canvas to add a node and drag from a pin to wire it: an event (**When**) leads through optional conditions (**If**) to results (**Then**), while the top header bar summarizes the rule in plain text. The editor follows Foundry's light or dark color scheme automatically.
 4. **Try it:** Press **▶ Test** to simulate the blueprint on an actor, item, and target without rolling. The Test tab shows which step passed or stopped and why.
 
 ---
@@ -79,7 +79,7 @@ A blueprint on an Active Effect works exactly while the effect is active. Anythi
 - special durations such as _0 HP_;
 - equipping the item that carries the effect.
 
-In the editor, the title block shows the effect's state and its DAE rules. **More → Move to a new effect** moves a blueprint from an actor or item onto a new effect.
+In the editor, the header bar shows the effect's state and its DAE rules. **More → Move to a new effect** moves a blueprint from an actor or item onto a new effect.
 
 Conditions offer **My effects** and **Target effects** alongside standard status checks, supporting custom Active Effects: match a full name (case-insensitive) or choose an effect source (drop an Active Effect or enter its UUID), and set **Presence** to **Present** or **Absent**. Only active effects count by default; **Include inactive effects** also counts disabled and suppressed applicable effects (including transferred item effects). Target checks require a target; source matching requires a retained source link (preserved by **Apply effect**), while older or third-party copies should use name matching.
 
@@ -102,14 +102,14 @@ After **"And then"** come non-roll-modifying results: apply or remove an effect,
 
 **"Demand a saving throw"** makes the target, you, or creatures in your aura roll a save against a DC (fixed number, formula, or your spell save DC). Its **Succeeded** and **Failed** outputs continue the chain once rolled, with the saving creature as the target.
 
-The owning player rolls in their own dialog so their bonuses apply. If they do not press **Roll** within 30 seconds (or no owner is connected), the GM rolls it; a player who opens the dialog gets another 30 seconds. A GM must be connected for demanded saves to roll. Ability checks and non-roll events have no target — demand the save from yourself or your aura instead.
+The owning player rolls in their own dialog so their bonuses apply. If they do not press **Roll** within 30 seconds (or no owner is connected), the GM rolls it; a player who opens the dialog gets another 30 seconds. A GM must be connected for demanded saves to roll. Ability checks and non-roll events have no target, so demand the save from yourself or your aura instead.
 
 ### Counters
 
 Counters are named numbers on an actor (e.g., rage charges, curse stacks, consecutive hits):
 
 - **Change counter** adds, subtracts, sets, or resets a counter; **Counter** checks compare against a number; formulas read them via `@counters.name` (and `@target.counters.name`).
-- Counters can be **shared on the actor** or **scoped to a single blueprint**. Configure minimum, maximum, starting value, and reset schedule (manual, short/long rest, long rest, or turn start) via **Set up** in the title block.
+- Counters can be **shared on the actor** or **scoped to a single blueprint**. Configure minimum, maximum, starting value, and reset schedule (manual, short/long rest, long rest, or turn start) via **Set up** in the header bar.
 - Unconfigured counters default to `0` (and are flagged by the linter). Names are case-insensitive and convert spaces to `_`.
 - The **Test** tab lets you override counter values for dry runs.
 
@@ -122,17 +122,9 @@ The world library keeps reusable blueprints across documents:
 
 GMs can import and export JSON (single blueprints or the full library), or drag blueprints between editor lists.
 
-### Upgrading from `1.x`
+### Upgrading from Earlier Versions
 
-Nothing breaks when you update: v1 bonuses continue working as blueprints, and old UUIDs and `buildNAction.hotbarToggle(uuid)` macros stay functional.
-
-When ready, open _Settings → Build-n-Action → Migrate the world_:
-
-1. **Scan:** Dry run listing convertible bonuses without changing anything (optionally includes Actor/Item compendiums).
-2. **Migrate:** Converts bonuses into blueprints while preserving originals as backups.
-3. **Delete backups** once you verify the result.
-
-Running migration again never converts items twice. The `@BNA[…]` enricher and character-sheet tab were removed in 2.0 (see [CHANGELOG.md](CHANGELOG.md)).
+In **3.0.0**, all `1.x` legacy data structures and migration utilities (`flags.build-n-action.bonuses`, the migration wizard, `api.migration`, `api.hotbarToggle`, and the `globalThis.buildNAction` alias) were removed. If a world still stores `1.x` contextual bonuses, upgrade through `2.5.0` first to run the migration wizard before updating to `3.0.0` (see [CHANGELOG.md](CHANGELOG.md)).
 
 ---
 
@@ -146,7 +138,6 @@ Running migration again never converts items twice. The `@BNA[…]` enricher and
 | **Allow removing fumbles**                          | Blueprints may lower the fumble range below 1                       |
 | **Measure auras from the token's edge**             | On gridless scenes, add half the source token's size to aura ranges |
 | **Show aura ranges**                                | Draw each aura a roll checks                                        |
-| **Migrate the world**                               | Opens the migration wizard (GM only)                                |
 
 ---
 
@@ -155,18 +146,18 @@ Running migration again never converts items twice. The `@BNA[…]` enricher and
 ### Public API
 
 ```js
-const api = game.modules.get("build-n-action").api; // also globalThis.BuildNAction and buildNAction
+const api = game.modules.get("build-n-action").api; // also globalThis.BuildNAction
 
-api.blueprints.get(document); // stored blueprints, v1 bonuses included
-api.blueprints.create(document, data); // new blueprint, returns it
+api.blueprints.get(document); // stored blueprints on this document
+api.blueprints.create(document, data); // create and store a blueprint
 api.blueprints.save(document, blueprint);
 api.blueprints.delete(document, id);
 api.blueprints.uuid(document, id); // "<document uuid>.Blueprint.<id>"
 api.blueprints.toggle(uuid);
 api.blueprints.duplicate(uuid);
-api.blueprints.fromUuid(uuid); // a blueprint UUID or a v1 "…ContextualBonus.<id>"
+api.blueprints.fromUuid(uuid);
 api.blueprints.compile(blueprint);
-api.blueprints.simulate(blueprint, context); // the Test tab's dry run
+api.blueprints.simulate(blueprint, context); // dry run matching the Test tab
 api.openEditor(document, { blueprintId });
 api.library.list();
 api.library.add(blueprint);
@@ -174,12 +165,7 @@ api.library.apply(id, document);
 api.library.export(ids);
 api.library.import(json);
 api.library.remove(id);
-api.migration.scan(options);
-api.migration.run(options);
-api.migration.deleteBackups(options);
-api.migration.open();
 api.getIntegrationStatus(); // Midi QOL and DAE: active, version, compatible
-api.hotbarToggle(uuid); // v1 macros
 ```
 
 ### Hooks
@@ -223,7 +209,7 @@ npm run release           # Check, then build dist/build-n-action-v<version>.zip
 
 AI-assisted tools were used during development for tasks such as code drafting, refactoring, tests, documentation, and localization drafts. All architecture, code, behavior, user-facing copy, and Russian/English translations are reviewed, tested, and maintained by **TacticalOtaku**, who retains sole authorship and responsibility for the module.
 
-All bundled package assets and user-facing materials comply with Foundry VTT's [AI Content Policy](https://foundryvtt.com/article/ai-policy/) — no pre-generated AI art, audio, or lore assets are included.
+All bundled package assets and user-facing materials comply with Foundry VTT's [AI Content Policy](https://foundryvtt.com/article/ai-policy/): no pre-generated AI art, audio, or lore assets are included.
 
 ---
 

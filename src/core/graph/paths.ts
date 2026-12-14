@@ -1,5 +1,5 @@
-import type { BlueprintEdge, BlueprintGraph } from "../blueprint/types";
-import type { PinId } from "../registry/constants";
+import type { BlueprintEdge, BlueprintGraph } from "../model/blueprint";
+import type { PinId } from "../data/constants";
 import { outputPins } from "./connections";
 
 /** One condition on a path and the outcome ("yes" → true, "no" → false) the path requires. */

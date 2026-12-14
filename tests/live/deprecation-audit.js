@@ -30,10 +30,10 @@
     CONFIG.compatibility.mode = CONST.COMPATIBILITY_MODES.FAILURE;
     CONFIG.compatibility.includePatterns = [/build-n-action/];
     // The editor check first: it expects the editor chunk not to be loaded yet.
-    for (const file of ["editor-check.js", "preroll-check.js", "surfaces-check.js", "migration-check.js"])
+    for (const file of ["ui/editor-check.js", "rolls/preroll-check.js", "ui/surfaces-check.js"])
       results[file] = await run(file);
-    await eval(await fetchScript("reactions-shared.js"));
-    results["reactions-midi.js"] = await run("reactions-midi.js");
+    await eval(await fetchScript("reactions/reactions-shared.js"));
+    results["reactions-midi.js"] = await run("reactions/reactions-midi.js");
   } finally {
     Object.assign(CONFIG.compatibility, saved);
     for (const undo of restore) undo();

@@ -1,21 +1,34 @@
-import type { BlueprintSource } from "../blueprint/types";
 import { validateBlueprintSource } from "../blueprint/validate";
-import { convertLegacyBonus } from "../legacy/adapter";
-import { asRecord } from "../registry/data";
+import type { BlueprintSource } from "../model/blueprint";
+import { asRecord } from "../data/data";
 
-export const EXPORT_TYPE = "build-n-action.blueprints";
-
-export interface BlueprintExport {
-  type: typeof EXPORT_TYPE;
-  version: 2;
-  blueprints: BlueprintSource[];
-}
+const EXPORT_TYPE = "build-n-action.blueprints";
 
 export interface ImportResult {
   blueprints: BlueprintSource[];
-  /** Entries that were neither a valid blueprint nor a convertible v1 bonus. */
+  /** Entries that were not valid blueprints. */
   rejected: number;
   error: "invalidJson" | null;
+}
+
+function readEntry(raw: unknown): BlueprintSource | null {
+  const result = validateBlueprintSource(raw);
+  return result.ok ? result.value : null;
+}
+
+function parseJson(text: string): { ok: true; data: unknown } | { ok: false } {
+  try {
+    return { ok: true, data: JSON.parse(text) };
+  } catch {
+    return { ok: false };
+  }
+}
+
+function extractEntries(data: unknown): unknown[] {
+  const record = asRecord(data);
+  if (Array.isArray(data)) return data;
+  if (record.type === EXPORT_TYPE && Array.isArray(record.blueprints)) return record.blueprints;
+  return [data];
 }
 
 /** The world library's entries: valid blueprints, the first of each id. */
@@ -23,63 +36,40 @@ export function readLibrary(value: unknown): BlueprintSource[] {
   const list: BlueprintSource[] = [];
   const ids = new Set<string>();
   for (const raw of Array.isArray(value) ? value : []) {
-    const result = validateBlueprintSource(raw);
-    if (!result.ok || ids.has(result.value.id)) continue;
-    ids.add(result.value.id);
-    list.push(result.value);
+    const entry = readEntry(raw);
+    if (!entry || ids.has(entry.id)) continue;
+    ids.add(entry.id);
+    list.push(entry);
   }
   return list;
 }
 
-export function withLibraryEntry(
+export function updateLibrary(
   list: readonly BlueprintSource[],
-  blueprint: BlueprintSource,
+  change: { save: BlueprintSource } | { saveMany: readonly BlueprintSource[] } | { removeId: string },
 ): BlueprintSource[] {
-  return list.some((entry) => entry.id === blueprint.id)
-    ? list.map((entry) => (entry.id === blueprint.id ? blueprint : entry))
-    : [...list, blueprint];
-}
-
-export function withoutLibraryEntry(list: readonly BlueprintSource[], id: string): BlueprintSource[] {
-  return list.filter((entry) => entry.id !== id);
-}
-
-export function exportBlueprints(blueprints: readonly BlueprintSource[]): string {
-  const data: BlueprintExport = { type: EXPORT_TYPE, version: 2, blueprints: [...blueprints] };
-  return JSON.stringify(data, null, 2);
-}
-
-/** A v1 bonus has a v1 roll type and no schema version. */
-function isLegacyBonus(raw: unknown): boolean {
-  const record = asRecord(raw);
-  return (
-    record.schemaVersion === undefined &&
-    ["attack", "damage", "save", "throw", "test", "hitdie"].includes(String(record.type))
+  if ("removeId" in change) return list.filter((entry) => entry.id !== change.removeId);
+  const incoming = "save" in change ? [change.save] : change.saveMany;
+  return incoming.reduce<BlueprintSource[]>(
+    (acc, blueprint) =>
+      acc.some((entry) => entry.id === blueprint.id)
+        ? acc.map((entry) => (entry.id === blueprint.id ? blueprint : entry))
+        : [...acc, blueprint],
+    [...list],
   );
 }
 
-function readEntry(raw: unknown): BlueprintSource | null {
-  if (isLegacyBonus(raw)) return convertLegacyBonus(raw, "item").blueprint;
-  const result = validateBlueprintSource(raw);
-  return result.ok ? result.value : null;
+export function exportBlueprints(blueprints: readonly BlueprintSource[]): string {
+  return JSON.stringify({ type: EXPORT_TYPE, version: 2, blueprints: [...blueprints] }, null, 2);
 }
 
-/** Blueprints from exported JSON, a bare blueprint or array, or v1 bonus JSON. */
+/** Blueprints from exported JSON, a bare blueprint or an array. */
 export function importBlueprints(text: string): ImportResult {
-  let data: unknown;
-  try {
-    data = JSON.parse(text);
-  } catch {
-    return { blueprints: [], rejected: 0, error: "invalidJson" };
-  }
-  const record = asRecord(data);
-  let raws: unknown[];
-  if (Array.isArray(data)) raws = data;
-  else if (record.type === EXPORT_TYPE && Array.isArray(record.blueprints)) raws = record.blueprints;
-  else raws = [data];
+  const parsed = parseJson(text);
+  if (!parsed.ok) return { blueprints: [], rejected: 0, error: "invalidJson" };
   const blueprints: BlueprintSource[] = [];
   let rejected = 0;
-  for (const raw of raws) {
+  for (const raw of extractEntries(parsed.data)) {
     const entry = readEntry(raw);
     if (entry) blueprints.push(entry);
     else rejected++;

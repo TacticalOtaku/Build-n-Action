@@ -1,13 +1,13 @@
 import { Handle, Position } from "@xyflow/react";
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
-import type { NodeKind } from "../../../core/registry/constants";
+import type { NodeKind } from "../../../core/data/constants";
 import { seedFrom, type FxFlavor } from "../../fx/flavors";
 import { FlavorField } from "../../fx/FlavorField";
-import { Icon } from "../../icons";
+import { Icon } from "../../shared/icons";
 import { LintMark } from "../../lint/LintMark";
 import type { NodeLint } from "../../lint/lint-view";
-import { useT } from "../../services";
+import { useT } from "../../shared/services";
 import type { NodeRunStatus } from "../trace";
 
 const KIND_KEYS: Record<NodeKind, string> = {

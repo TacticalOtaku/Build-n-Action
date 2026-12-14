@@ -1,11 +1,11 @@
 import { createContext, type ReactNode, useContext, useId, useState } from "react";
 import { STATIC } from "../../core/registry/choices";
-import type { EventType } from "../../core/registry/constants";
-import { asNumber, asRecord, asString, asStrings } from "../../core/registry/data";
+import type { EventType } from "../../core/data/constants";
+import { asNumber, asRecord, asString, asStrings } from "../../core/data/data";
 import { defaultsFor, isFieldVisible, type ChoiceSpec, type FieldSpec } from "../../core/registry/fields";
 import { getResult } from "../../core/registry/index";
-import { Icon } from "../icons";
-import { useT } from "../services";
+import { Icon } from "../shared/icons";
+import { useT } from "../shared/services";
 import { FormulaInput } from "./FormulaInput";
 import { EffectReferenceInput } from "./EffectReferenceInput";
 import { useChoiceOptions } from "./useChoiceOptions";

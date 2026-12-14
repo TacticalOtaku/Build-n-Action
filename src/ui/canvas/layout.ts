@@ -1,5 +1,5 @@
 import type { ELK } from "elkjs/lib/elk-api";
-import type { BlueprintSource, Position } from "../../core/blueprint/types";
+import type { BlueprintSource, Position } from "../../core/model/blueprint";
 import type { Size } from "./flow-mapping";
 
 // elkjs is about a third of the editor's code and only "Tidy layout" needs it, so it loads on first use.

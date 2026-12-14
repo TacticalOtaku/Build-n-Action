@@ -1,9 +1,16 @@
-import { useState, type Dispatch } from "react";
-import type { BlueprintSource, CounterDef, CounterReset } from "../../core/blueprint/types";
-import { COUNTER_RESETS, counterName, DEFAULT_COUNTER } from "../../core/counters/counters";
-import type { CountersHost } from "../host";
-import { Icon } from "../icons";
-import { useT } from "../services";
+import { useRef, useState, type Dispatch } from "react";
+import {
+  COUNTER_RESETS,
+  counterName,
+  DEFAULT_COUNTER,
+  type BlueprintSource,
+  type CounterDef,
+  type CounterReset,
+} from "../../core/model/blueprint";
+import type { CountersHost } from "../../runtime/editor/host-types";
+import { Icon } from "../shared/icons";
+import { useT } from "../shared/services";
+import { useDialogFocus } from "../shared/useDialogFocus";
 import type { EditorAction } from "../state/editor-state";
 
 interface CountersDialogProps {
@@ -148,6 +155,8 @@ function Section({
 /** Set up the owner's shared counters and this blueprint's own; nothing is written until "Save". */
 export function CountersDialog({ blueprint, counters, dispatch, onClose }: CountersDialogProps) {
   const t = useT();
+  const dialogRef = useRef<HTMLElement>(null);
+  useDialogFocus(dialogRef, onClose);
   const [shared] = useState(() => counters.actorDefs());
   const [own, setOwn] = useState<Draft[]>(() => (blueprint.counters ?? []).map(toDraft));
   const [actor, setActor] = useState<Draft[]>(() => (shared ?? []).map(toDraft));
@@ -164,13 +173,11 @@ export function CountersDialog({ blueprint, counters, dispatch, onClose }: Count
       }}
     >
       <section
+        ref={dialogRef}
         className="bna-picker bna-counters"
         role="dialog"
         aria-modal="true"
         aria-label={t("BNA.UI.Counters.title")}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") onClose();
-        }}
       >
         <header className="bna-picker__head">
           <h2 className="bna-counters__title">{t("BNA.UI.Counters.title")}</h2>
@@ -197,7 +204,7 @@ export function CountersDialog({ blueprint, counters, dispatch, onClose }: Count
           <button type="button" className="bna-button bna-button--ghost" onClick={onClose}>
             {t("BNA.UI.Counters.cancel")}
           </button>
-          <button type="button" className="bna-button" onClick={save}>
+          <button type="button" className="bna-button bna-button--primary" onClick={save}>
             {t("BNA.UI.Counters.save")}
           </button>
         </footer>

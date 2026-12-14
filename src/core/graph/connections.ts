@@ -1,6 +1,6 @@
-import type { BlueprintEdge, BlueprintGraph, BlueprintNode } from "../blueprint/types";
-import { CONDITION_NODE_TYPE, type PinId } from "../registry/constants";
-import { asRecord } from "../registry/data";
+import type { BlueprintEdge, BlueprintGraph, BlueprintNode } from "../model/blueprint";
+import { CONDITION_NODE_TYPE, type PinId } from "../data/constants";
+import { asRecord } from "../data/data";
 import { getEvent, getResult } from "../registry/index";
 
 export const CONNECT_REJECTIONS = [

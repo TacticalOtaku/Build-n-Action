@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { makeCondition, makeEdge, makeNode } from "../testing/graph";
 import { createBlueprint } from "./factory";
-import type { BlueprintSource } from "./types";
+import type { BlueprintSource } from "../model/blueprint";
 import { validateBlueprintSource } from "./validate";
 
 function validBlueprint(): BlueprintSource {

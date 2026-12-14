@@ -1,4 +1,4 @@
-import type { BlueprintNode, ConditionCheck } from "../../core/blueprint/types";
+import type { BlueprintNode, ConditionCheck } from "../../core/model/blueprint";
 import type { Translator } from "../../core/i18n";
 import { getCheck, getEvent, getResult } from "../../core/registry/index";
 

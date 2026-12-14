@@ -1,7 +1,7 @@
 import { createBlueprint, createNode, duplicateBlueprint } from "../blueprint/factory";
-import type { BlueprintEdge, BlueprintNode, BlueprintSource, ConditionCheck } from "../blueprint/types";
+import type { BlueprintEdge, BlueprintNode, BlueprintSource, ConditionCheck } from "../model/blueprint";
 import type { Translator } from "../i18n";
-import type { NodeKind, PinId } from "../registry/constants";
+import type { NodeKind, PinId } from "../data/constants";
 import { defaultsFor } from "../registry/fields";
 import { COMMON_RESULT_FIELDS } from "../registry/index";
 

@@ -1,11 +1,11 @@
-import { counterName } from "../counters/counters";
-import { failed, passed, type CheckOutcome, type ReasonCode } from "../engine/reasons";
-import { effectReference, type CreatureFacts, type RollFacts } from "../facts/types";
+import { counterName } from "../model/blueprint";
+import { failed, passed, type CheckOutcome, type ReasonCode } from "../model/reasons";
+import { effectReference, type CreatureFacts, type RollFacts } from "../model/facts";
 import { STATIC } from "./choices";
-import { EVENT_TYPES, ITEM_EVENTS, type EventType } from "./constants";
-import { asBoolean, asNumber, asRecord, asString, asStrings } from "./data";
+import { EVENT_TYPES, ITEM_EVENTS, type EventType } from "../data/constants";
+import { asBoolean, asNumber, asRecord, asString, asStrings } from "../data/data";
 import type { ChoiceSpec, DynamicChoiceSource, FieldSpec } from "./fields";
-import type { CheckCategory, CheckDefinition, NodeData, PhraseFormatter } from "./types";
+import type { CheckCategory, CheckDefinition, NodeData, PhraseFormatter } from "../model/schema";
 
 const ALL: readonly EventType[] = EVENT_TYPES;
 const ITEM: readonly EventType[] = [...ITEM_EVENTS, "signal"];

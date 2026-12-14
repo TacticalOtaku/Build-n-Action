@@ -1,6 +1,6 @@
 import { createEdge, createNode } from "../blueprint/factory";
-import type { BlueprintEdge, BlueprintNode, ConditionCheck } from "../blueprint/types";
-import type { NodeKind, PinId } from "../registry/constants";
+import type { BlueprintEdge, BlueprintNode, ConditionCheck } from "../model/blueprint";
+import type { NodeKind, PinId } from "../data/constants";
 
 /** A node with a fixed id whose data is merged over the registry defaults. */
 export function makeNode(

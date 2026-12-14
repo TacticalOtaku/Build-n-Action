@@ -1,10 +1,10 @@
-import type { RollFacts } from "../facts/types";
-import { failed, type CheckOutcome } from "../engine/reasons";
+import type { RollFacts } from "../model/facts";
+import { failed, type CheckOutcome } from "../model/reasons";
 import { CHECKS, CONDITION_NODE_FIELDS } from "./checks";
-import { CONDITION_NODE_TYPE, type NodeKind } from "./constants";
+import { CONDITION_NODE_TYPE, type NodeKind } from "../data/constants";
 import { EVENTS } from "./events";
 import { COMMON_RESULT_FIELDS, RESULTS, ROLL_RESULT_TYPES } from "./results";
-import type { CheckDefinition, CheckEnv, EventDefinition, NodeData, ResultDefinition } from "./types";
+import type { CheckDefinition, CheckEnv, EventDefinition, NodeData, ResultDefinition } from "../model/schema";
 
 const EVENT_MAP = new Map<string, EventDefinition>(EVENTS.map((definition) => [definition.type, definition]));
 const CHECK_MAP = new Map<string, CheckDefinition>(CHECKS.map((definition) => [definition.type, definition]));

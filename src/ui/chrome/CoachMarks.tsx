@@ -9,7 +9,7 @@ import {
   type KeyboardEvent,
   type RefObject,
 } from "react";
-import { useT } from "../services";
+import { useT } from "../shared/services";
 
 export type CoachAnchor = "canvas" | "inspector" | "stamp" | "test";
 

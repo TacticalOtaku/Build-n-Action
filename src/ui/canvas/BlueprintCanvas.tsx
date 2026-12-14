@@ -22,10 +22,10 @@ import {
   type MouseEvent as ReactMouseEvent,
   type RefObject,
 } from "react";
-import type { Position } from "../../core/blueprint/types";
+import type { Position } from "../../core/model/blueprint";
 import { canConnect } from "../../core/graph/connections";
-import type { PinId } from "../../core/registry/constants";
-import { useT } from "../services";
+import type { PinId } from "../../core/data/constants";
+import { useT } from "../shared/services";
 import type { EditorAction, EditorState } from "../state/editor-state";
 import type { ThemeName } from "../theme/theme";
 import { ArrowMarker, DraftEdge } from "./DraftEdge";
@@ -293,7 +293,7 @@ export function BlueprintCanvas({
           if (event) userMoved.current = true;
         }}
         deleteKeyCode={["Delete", "Backspace"]}
-        attributionPosition="top-right"
+        attributionPosition="bottom-right"
       >
         <Background variant={BackgroundVariant.Dots} gap={GRID} size={1.2} color="var(--bna-grid)" />
         <MiniMap

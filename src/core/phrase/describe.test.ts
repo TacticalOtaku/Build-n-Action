@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { BlueprintEdge, BlueprintNode } from "../blueprint/types";
+import type { BlueprintEdge, BlueprintNode } from "../model/blueprint";
 import { createTranslator } from "../i18n";
 import type { Choice, DynamicChoiceSource } from "../registry/fields";
 import { makeCondition, makeEdge, makeNode } from "../testing/graph";

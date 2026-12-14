@@ -2,8 +2,8 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { createBlueprint } from "../../core/blueprint/factory";
-import type { BlueprintSource } from "../../core/blueprint/types";
-import type { LibraryHost } from "../host";
+import type { BlueprintSource } from "../../core/model/blueprint";
+import type { LibraryHost } from "../../runtime/editor/host-types";
 import { renderWithServices } from "../testing/render";
 import { TemplatePicker } from "./TemplatePicker";
 

@@ -1,7 +1,7 @@
-import type { BlueprintNode, BlueprintSource, ConditionCheck } from "../blueprint/types";
+import type { BlueprintNode, BlueprintSource, ConditionCheck } from "../model/blueprint";
 import { enumeratePaths, type BlueprintPath } from "../graph/paths";
-import { CONTINUATION_EVENT_BY_PIN, type EventType, type PinId } from "../registry/constants";
-import { asString } from "../registry/data";
+import { CONTINUATION_EVENT_BY_PIN, type EventType, type PinId } from "../data/constants";
+import { asString, hasStringDeep } from "../data/data";
 
 export interface CompiledGuard {
   node: BlueprintNode;
@@ -22,6 +22,8 @@ export interface CompiledPath {
   result: BlueprintNode;
   /** Edge ids along the path: hops[i] leads into guard i, the last hop into the result. */
   hops: readonly string[];
+  /** Whether the result node or its common config references `counters.*`. */
+  usesCounters: boolean;
 }
 
 export interface CompiledBlueprint {
@@ -85,7 +87,15 @@ export function compileBlueprint(source: BlueprintSource): CompiledBlueprint {
       pin = guard.expect ? "yes" : "no";
     }
     hops.push(edgeId(previous, pin, result.id));
-    return { event, eventType, pin: path.eventPin, guards, result, hops };
+    return {
+      event,
+      eventType,
+      pin: path.eventPin,
+      guards,
+      result,
+      hops,
+      usesCounters: hasStringDeep(result.data, "counters."),
+    };
   };
 
   const paths = enumeratePaths(source).flatMap(

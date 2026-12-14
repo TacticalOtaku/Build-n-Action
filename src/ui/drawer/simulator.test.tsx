@@ -2,15 +2,15 @@ import { act, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { createBlueprint } from "../../core/blueprint/factory";
-import type { BlueprintSource } from "../../core/blueprint/types";
+import type { BlueprintSource } from "../../core/model/blueprint";
 import { runBlueprint, type BlueprintEnv } from "../../core/engine/interpreter";
-import { passed } from "../../core/engine/reasons";
+import { passed } from "../../core/model/reasons";
 import { createTranslator } from "../../core/i18n";
 import { createPhraseFormatter } from "../../core/phrase/formatter";
 import { creatureFacts, rollDetails, rollFacts } from "../../core/testing/facts";
 import { makeCondition, makeEdge, makeNode } from "../../core/testing/graph";
 import en from "../../lang/en.json";
-import type { SimulationRequest, SimulatorHost } from "../host";
+import type { SimulationRequest, SimulatorHost } from "../../runtime/editor/host-types";
 import { renderWithServices } from "../testing/render";
 import {
   SimulatorPanel,

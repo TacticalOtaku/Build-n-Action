@@ -1,50 +1,77 @@
 @layer bna {
   .bna-app {
     color-scheme: dark;
-    --bna-font: "Geologica Variable", "Geologica", system-ui, sans-serif;
-    --bna-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
-    --bna-draft: "SHRP" 100, "slnt" -8;
-    --bna-radius: 3px;
-    --bna-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-    --bna-paper: #0c1522;
-    --bna-raised: #131e30;
-    --bna-sunken: #09101a;
-    --bna-ink: #d5deea;
-    --bna-muted: #8796ad;
-    --bna-rule: rgba(213, 222, 234, 0.14);
-    --bna-rule-strong: rgba(213, 222, 234, 0.34);
-    --bna-grid: rgba(213, 222, 234, 0.09);
-    --bna-when: #e8b05a;
-    --bna-if: #6ccbae;
-    --bna-then: #ee7a63;
-    --bna-when-text: #e8b05a;
-    --bna-if-text: #6ccbae;
-    --bna-then-text: #ee7a63;
-    --bna-danger: #f2837a;
-    --bna-focus: #8fc3ff;
-    --bna-hover: rgba(213, 222, 234, 0.06);
-    --bna-active: rgba(213, 222, 234, 0.11);
+    --bna-font: "BNA Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --bna-display: "BNA Unbounded", "BNA Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --bna-mono: "BNA JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --bna-radius: 6px;
+    --bna-radius-sm: 4px;
+    --bna-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bna-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+    /* Obsidian (default) */
+    --bna-paper: #0b0d12;
+    --bna-raised: #12151d;
+    --bna-elevated: #222633;
+    --bna-sunken: #090b10;
+    --bna-ink: #f0ede6;
+    --bna-muted: #a6a29a;
+    --bna-rule: rgba(242, 236, 224, 0.11);
+    --bna-rule-strong: rgba(242, 236, 224, 0.24);
+    --bna-grid: rgba(242, 236, 224, 0.06);
+    --bna-when: #d4a259;
+    --bna-if: #63c393;
+    --bna-then: #e2786a;
+    --bna-when-text: #e2b46a;
+    --bna-if-text: #72cf9f;
+    --bna-then-text: #ec887a;
+    --bna-then-ink: #0b0d12;
+    --bna-danger: #ea7670;
+    --bna-focus: #e6e2d8;
+    --bna-cta-bg: #e6e2d8;
+    --bna-cta-ink: #12151d;
+    --bna-hover: rgba(242, 236, 224, 0.06);
+    --bna-active: rgba(242, 236, 224, 0.11);
   }
 
   .bna-app[data-theme="light"] {
     color-scheme: light;
-    --bna-paper: #eef2f7;
-    --bna-raised: #ffffff;
-    --bna-sunken: #e2e8f1;
-    --bna-ink: #1a2b52;
-    --bna-muted: #56688a;
-    --bna-rule: rgba(26, 43, 82, 0.16);
-    --bna-rule-strong: rgba(26, 43, 82, 0.38);
-    --bna-grid: rgba(26, 43, 82, 0.12);
-    --bna-when: #b7770e;
-    --bna-if: #1f8a6c;
-    --bna-then: #c8432f;
-    --bna-when-text: #8a5a00;
-    --bna-if-text: #146e55;
-    --bna-then-text: #a93724;
-    --bna-danger: #b3261e;
-    --bna-focus: #2e62c9;
-    --bna-hover: rgba(26, 43, 82, 0.05);
-    --bna-active: rgba(26, 43, 82, 0.09);
+    /* Warm Parchment */
+    --bna-paper: #f4efe6;
+    --bna-raised: #ece6da;
+    --bna-elevated: #faf7f1;
+    --bna-sunken: #e4ddd0;
+    --bna-ink: #1c1915;
+    --bna-muted: #564f46;
+    --bna-rule: rgba(28, 25, 21, 0.11);
+    --bna-rule-strong: rgba(28, 25, 21, 0.24);
+    --bna-grid: rgba(28, 25, 21, 0.07);
+    --bna-when: #9c6514;
+    --bna-if: #1e6e48;
+    --bna-then: #b34232;
+    --bna-when-text: #784c0a;
+    --bna-if-text: #17593a;
+    --bna-then-text: #993122;
+    --bna-then-ink: #faf7f1;
+    --bna-danger: #a1231c;
+    --bna-focus: #1c1915;
+    --bna-cta-bg: #1c1915;
+    --bna-cta-ink: #f4efe6;
+    --bna-hover: rgba(28, 25, 21, 0.05);
+    --bna-active: rgba(28, 25, 21, 0.1);
+  }
+
+  .bna-app.bna-theme-fade,
+  .bna-app.bna-theme-fade * {
+    transition:
+      background-color 280ms var(--bna-ease),
+      color 280ms var(--bna-ease),
+      border-color 280ms var(--bna-ease);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bna-app.bna-theme-fade,
+    .bna-app.bna-theme-fade * {
+      transition: none;
+    }
   }
 }

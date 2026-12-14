@@ -15,12 +15,11 @@ import {
   type RefObject,
 } from "react";
 import { createNode, duplicateBlueprint } from "../core/blueprint/factory";
-import type { BlueprintSource } from "../core/blueprint/types";
+import type { BlueprintSource } from "../core/model/blueprint";
 import { lintBlueprint, type LintIssue } from "../core/engine/lint";
 import { BlueprintCanvas, GRID, type PaletteRequest } from "./canvas/BlueprintCanvas";
 import { fitOptions } from "./canvas/fit";
 import type { Size } from "./canvas/flow-mapping";
-import { autoLayout } from "./canvas/layout";
 import type { CanvasTrace } from "./canvas/trace";
 import { BlueprintList } from "./chrome/BlueprintList";
 import { CoachMarks, type CoachAnchor } from "./chrome/CoachMarks";
@@ -28,7 +27,7 @@ import { TemplatePicker, type PickerTab } from "./chrome/TemplatePicker";
 import { TitleBlock } from "./chrome/TitleBlock";
 import { Toolbar } from "./chrome/Toolbar";
 import { FxLevelContext, type FxLevel } from "./fx/level";
-import { Icon } from "./icons";
+import { Icon } from "./shared/icons";
 import { Inspector } from "./inspector/Inspector";
 import { Drawer, type DrawerTab } from "./drawer/Drawer";
 import { IssuesPanel } from "./drawer/IssuesPanel";
@@ -36,10 +35,10 @@ import { SimulatorPanel } from "./drawer/SimulatorPanel";
 import { lintCounts, nodeLints } from "./lint/lint-view";
 import { CommandPalette } from "./palette/CommandPalette";
 import type { PaletteItem } from "./palette/palette-items";
-import type { EffectStatus } from "./host";
-import { useHost, useT } from "./services";
+import type { EffectStatus } from "../runtime/editor/host-types";
+import { useHost, useT } from "./shared/services";
 import { createEditorState, editorReducer, type EditorAction } from "./state/editor-state";
-import { defaultDragData, readDroppedBlueprint } from "../runtime/editor-host";
+import { defaultDragData, readDroppedBlueprint } from "../runtime/editor/editor-host";
 import { ThemeContext, type ThemeName } from "./theme/theme";
 import { log } from "../core/log";
 
@@ -56,7 +55,6 @@ export interface EditorDocument {
 export interface EditorProps {
   document: EditorDocument;
   theme: ThemeName;
-  onToggleTheme(): void;
   fxLevel: FxLevel;
   onCycleFx(): void;
   onSave(blueprint: BlueprintSource): void;
@@ -76,8 +74,8 @@ interface ActiveHandle {
 }
 
 const AUTOSAVE_DELAY = 400;
-/** Roughly how long the drawer's spring takes to settle. */
-const DRAWER_SETTLE = 350;
+/** Brief settle delay before re-fitting after the drawer opens or closes. */
+const DRAWER_SETTLE = 120;
 const EDITABLE = "input, textarea, select, [contenteditable='true']";
 
 function snap(value: number): number {
@@ -85,10 +83,22 @@ function snap(value: number): number {
 }
 
 export function Editor(props: EditorProps) {
+  const [lowPerf, setLowPerf] = useState(
+    () => globalThis.document?.body?.classList.contains("performance-low") === true,
+  );
+  useEffect(() => {
+    const body = globalThis.document?.body;
+    if (!body || typeof MutationObserver === "undefined") return;
+    const observer = new MutationObserver(() => {
+      setLowPerf(body.classList.contains("performance-low"));
+    });
+    observer.observe(body, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
   return (
     <ThemeContext value={props.theme}>
       <FxLevelContext value={props.fxLevel}>
-        <MotionConfig reducedMotion="user">
+        <MotionConfig reducedMotion={props.fxLevel === "off" || lowPerf ? "always" : "user"}>
           <ReactFlowProvider>
             <EditorBody {...props} />
           </ReactFlowProvider>
@@ -112,6 +122,19 @@ function EditorBody(props: EditorProps) {
   const { preferences, simulator, library, transfer, effects } = useHost();
   const [picker, setPicker] = useState<PickerTab | null>(null);
   const appRef = useRef<HTMLDivElement>(null);
+  const previousTheme = useRef(props.theme);
+  useEffect(() => {
+    if (previousTheme.current === props.theme) return;
+    previousTheme.current = props.theme;
+    const el = appRef.current;
+    if (!el || globalThis.document?.body?.classList.contains("performance-low")) return;
+    el.classList.add("bna-theme-fade");
+    const timer = window.setTimeout(() => el.classList.remove("bna-theme-fade"), 280);
+    return () => {
+      window.clearTimeout(timer);
+      el.classList.remove("bna-theme-fade");
+    };
+  }, [props.theme]);
   const [coach, setCoach] = useState(() => !!preferences && !preferences.coachSeen());
   const finishCoach = useCallback(() => {
     preferences?.markCoachSeen();
@@ -201,53 +224,61 @@ function EditorBody(props: EditorProps) {
   };
 
   return (
-    <div ref={appRef} className="bna-app" data-theme={props.theme}>
-      <BlueprintList
-        blueprints={document.blueprints}
-        activeId={active?.id ?? null}
-        onSelect={setActiveId}
-        onCreate={create}
-        onDuplicate={duplicate}
-        onToggle={toggle}
-        onDelete={remove}
-        onOpenPicker={setPicker}
-        hasLibrary={!!library}
-        onSaveToLibrary={library?.canEdit() ? saveToLibrary : undefined}
-        onDragRow={dragRow}
-        onDropData={dropData}
-        onMoveToEffect={effects ? moveToEffect : undefined}
-      />
-      {active ? (
-        <ActiveEditor key={active.id} initial={active} handleRef={handleRef} onTour={startTour} {...props} />
-      ) : (
-        <>
-          <div className="bna-center">
-            <main className="bna-stage">
-              <div className="bna-inspector__empty">
-                <h2>{t("BNA.UI.Stage.emptyTitle")}</h2>
-                <p>{t("BNA.UI.Stage.emptyBody")}</p>
-                <p>
-                  <button type="button" className="bna-button" onClick={create}>
-                    <Icon name="plus" />
-                    {t("BNA.UI.Rail.create")}
-                  </button>{" "}
-                  <button type="button" className="bna-button" onClick={() => setPicker("presets")}>
-                    <Icon name="layers" />
-                    {t("BNA.UI.Rail.templates")}
-                  </button>
-                </p>
-              </div>
-            </main>
-          </div>
-          <aside className="bna-inspector" aria-label={t("BNA.UI.Inspector.label")} />
-        </>
-      )}
-      {active && coach ? <CoachMarks root={appRef} anchors={anchors} onDone={finishCoach} /> : null}
-      <AnimatePresence>
-        {picker ? (
-          <TemplatePicker key="picker" initialTab={picker} onPick={pick} onClose={() => setPicker(null)} />
-        ) : null}
-      </AnimatePresence>
+    <div className="bna-shell">
+      <div ref={appRef} className="bna-app" data-theme={props.theme}>
+        <BlueprintList
+          blueprints={document.blueprints}
+          activeId={active?.id ?? null}
+          onSelect={setActiveId}
+          onCreate={create}
+          onDuplicate={duplicate}
+          onToggle={toggle}
+          onDelete={remove}
+          onOpenPicker={setPicker}
+          hasLibrary={!!library}
+          onSaveToLibrary={library?.canEdit() ? saveToLibrary : undefined}
+          onDragRow={dragRow}
+          onDropData={dropData}
+          onMoveToEffect={effects ? moveToEffect : undefined}
+        />
+        {active ? (
+          <ActiveEditor
+            key={active.id}
+            initial={active}
+            handleRef={handleRef}
+            onTour={startTour}
+            {...props}
+          />
+        ) : (
+          <>
+            <div className="bna-center">
+              <main className="bna-stage">
+                <div className="bna-inspector__empty">
+                  <h2>{t("BNA.UI.Stage.emptyTitle")}</h2>
+                  <p>{t("BNA.UI.Stage.emptyBody")}</p>
+                  <p>
+                    <button type="button" className="bna-button" onClick={create}>
+                      <Icon name="plus" />
+                      {t("BNA.UI.Rail.create")}
+                    </button>{" "}
+                    <button type="button" className="bna-button" onClick={() => setPicker("presets")}>
+                      <Icon name="layers" />
+                      {t("BNA.UI.Rail.templates")}
+                    </button>
+                  </p>
+                </div>
+              </main>
+            </div>
+            <aside className="bna-inspector" aria-label={t("BNA.UI.Inspector.label")} />
+          </>
+        )}
+        {active && coach ? <CoachMarks root={appRef} anchors={anchors} onDone={finishCoach} /> : null}
+        <AnimatePresence>
+          {picker ? (
+            <TemplatePicker key="picker" initialTab={picker} onPick={pick} onClose={() => setPicker(null)} />
+          ) : null}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
@@ -258,7 +289,6 @@ function ActiveEditor({
   onTour,
   document,
   theme,
-  onToggleTheme,
   fxLevel,
   onCycleFx,
   onSave,
@@ -294,6 +324,8 @@ function ActiveEditor({
   const latest = useRef(blueprint);
   useEffect(() => {
     latest.current = blueprint;
+  }, [blueprint]);
+  useEffect(() => {
     handleRef.current = {
       blueprint: () => latest.current,
       dispatch,
@@ -304,7 +336,7 @@ function ActiveEditor({
     return () => {
       handleRef.current = null;
     };
-  });
+  }, [handleRef]);
 
   // Autosave shortly after the last change.
   useEffect(() => {
@@ -322,7 +354,7 @@ function ActiveEditor({
     flush.current = () => {
       if (!discarded.current && blueprint !== saved) onSave(blueprint);
     };
-  });
+  }, [blueprint, saved, onSave]);
   useEffect(() => {
     const pending = flush;
     return () => pending.current();
@@ -356,6 +388,7 @@ function ActiveEditor({
   );
 
   const tidy = useCallback(async () => {
+    const { autoLayout } = await import("./canvas/layout");
     const positions = await autoLayout(blueprint, sizes);
     dispatch({ type: "layout", positions });
     window.requestAnimationFrame(() => {
@@ -414,6 +447,15 @@ function ActiveEditor({
   return (
     <>
       <div className="bna-center">
+        <TitleBlock
+          blueprint={blueprint}
+          carrier={document.label}
+          saving={blueprint !== saved}
+          lint={counts}
+          effect={document.effect}
+          onShowIssues={() => setDrawer("issues")}
+          dispatch={dispatch}
+        />
         <main
           ref={stageRef}
           className="bna-stage"
@@ -443,20 +485,9 @@ function ActiveEditor({
             canRedo={state.future.length > 0}
             testing={drawer === "test"}
             onToggleTest={simulator ? toggleTest : undefined}
-            theme={theme}
-            onToggleTheme={onToggleTheme}
             fxLevel={fxLevel}
             onCycleFx={onCycleFx}
             onTour={onTour}
-          />
-          <TitleBlock
-            blueprint={blueprint}
-            carrier={document.label}
-            saving={blueprint !== saved}
-            lint={counts}
-            effect={document.effect}
-            onShowIssues={() => setDrawer("issues")}
-            dispatch={dispatch}
           />
           <AnimatePresence>
             {palette ? (

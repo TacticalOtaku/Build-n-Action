@@ -3,10 +3,10 @@ import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { createBlueprint } from "../core/blueprint/factory";
-import type { BlueprintSource } from "../core/blueprint/types";
+import type { BlueprintSource } from "../core/model/blueprint";
 import { makeEdge, makeNode } from "../core/testing/graph";
 import { Editor } from "./Editor";
-import type { PreferencesHost, SimulatorHost } from "./host";
+import type { PreferencesHost, SimulatorHost } from "../runtime/editor/host-types";
 import { renderWithServices } from "./testing/render";
 
 const first = createBlueprint({
@@ -31,7 +31,6 @@ function Harness({
     <Editor
       document={{ label: "Longsword", blueprints }}
       theme="dark"
-      onToggleTheme={() => {}}
       fxLevel="off"
       initialActiveId={initialActiveId}
       onCycleFx={() => {}}

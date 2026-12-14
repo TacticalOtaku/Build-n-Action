@@ -279,8 +279,6 @@ describe("Toolbar", () => {
       canUndo: true,
       canRedo: false,
       testing: false,
-      theme: "dark" as const,
-      onToggleTheme: vi.fn(),
       fxLevel: "full" as const,
       onCycleFx: vi.fn(),
       ...overrides,
@@ -294,7 +292,7 @@ describe("Toolbar", () => {
     await userEvent.click(screen.getByRole("button", { name: "Add node (Space)" }));
     expect(props.onAdd).toHaveBeenCalled();
     expect(screen.getByRole("button", { name: "Redo (Ctrl+Y)" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Switch to the light theme" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Switch to the light theme" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Effects: full" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Show a test run" })).not.toBeInTheDocument();
   });

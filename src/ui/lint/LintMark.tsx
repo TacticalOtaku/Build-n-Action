@@ -1,5 +1,5 @@
 import type { LintLevel } from "../../core/engine/lint";
-import { useT } from "../services";
+import { useT } from "../shared/services";
 
 const LABELS: Record<LintLevel, string> = {
   error: "BNA.UI.Lint.error",

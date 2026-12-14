@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { createBlueprint } from "../blueprint/factory";
-import type { BlueprintSource } from "../blueprint/types";
+import type { BlueprintSource } from "../model/blueprint";
 import { creatureFacts, itemFacts, rollFacts } from "../testing/facts";
 import { makeCondition, makeEdge, makeNode } from "../testing/graph";
-import { failed, passed } from "./reasons";
+import { failed, passed } from "../model/reasons";
 import {
   MAX_SIGNAL_DEPTH,
   runBlueprint,

@@ -1,4 +1,4 @@
-import { CONDITION_NODE_TYPE, type NodeKind, type PinId } from "../registry/constants";
+import { CONDITION_NODE_TYPE, type NodeKind, type PinId } from "../data/constants";
 import { defaultsFor } from "../registry/fields";
 import {
   COMMON_RESULT_FIELDS,
@@ -7,7 +7,7 @@ import {
   getEvent,
   getResult,
 } from "../registry/index";
-import { randomId } from "./ids";
+import { randomId } from "../ids/ids";
 import {
   DEFAULT_BLUEPRINT_IMG,
   SCHEMA_VERSION,
@@ -16,7 +16,7 @@ import {
   type BlueprintSource,
   type ConditionCheck,
   type Position,
-} from "./types";
+} from "../model/blueprint";
 
 export function createBlueprint(init: Partial<Omit<BlueprintSource, "schemaVersion">> = {}): BlueprintSource {
   return {
@@ -68,8 +68,8 @@ export function createEdge(source: string, sourcePin: PinId, target: string): Bl
 }
 
 /**
- * A copy under a new id. Node, wire and check ids stay (they are unique within a blueprint); the module's own
- * flags (the v1 legacy id, the migration mark) stay with the original.
+ * A copy under a new id. Node, wire and check ids stay (they are unique within a blueprint);
+ * the module's own flags stay with the original.
  */
 export function duplicateBlueprint(source: BlueprintSource, name: string): BlueprintSource {
   return createBlueprint({

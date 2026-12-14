@@ -14,7 +14,7 @@ const blueprint = createBlueprint({
 
 const issues: LintIssue[] = [
   { code: "orphan-node", level: "warning", nodeId: "r" },
-  { code: "migrated", level: "info" },
+  { code: "item-tick-off-item", level: "info" },
   { code: "cost-without-optional", level: "error", nodeId: "r" },
 ];
 

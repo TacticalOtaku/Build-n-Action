@@ -1,6 +1,6 @@
 import type { Translator } from "../i18n";
 import type { Choice, ChoiceSpec, DynamicChoiceSource } from "../registry/fields";
-import type { PhraseFormatter } from "../registry/types";
+import type { PhraseFormatter } from "../model/schema";
 
 /** Supplies runtime choice lists (CONFIG.DND5E, the carrying document, or test fixtures). */
 export interface ChoiceProvider {

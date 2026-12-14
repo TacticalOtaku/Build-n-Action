@@ -1,10 +1,10 @@
 import type { NodeProps } from "@xyflow/react";
-import type { ConditionCheck } from "../../../core/blueprint/types";
+import type { ConditionCheck } from "../../../core/model/blueprint";
 import { STATIC } from "../../../core/registry/choices";
-import { asString } from "../../../core/registry/data";
+import { asString } from "../../../core/data/data";
 import { getCheck } from "../../../core/registry/index";
-import { Icon } from "../../icons";
-import { useServices, useT } from "../../services";
+import { Icon } from "../../shared/icons";
+import { useServices, useT } from "../../shared/services";
 import type { BnaFlowNode } from "../flow-mapping";
 import { nodeTitle } from "../node-title";
 import { NodeFrame } from "./NodeFrame";

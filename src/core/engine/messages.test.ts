@@ -3,9 +3,7 @@ import { createTranslator } from "../i18n";
 import en from "../../lang/en.json";
 import ru from "../../lang/ru.json";
 import { LINT_CODES } from "./lint";
-import { REASON_CODES } from "./reasons";
-
-const MIGRATION_WARNINGS = ["invalidId", "unknownFilter", "unknownType"];
+import { REASON_CODES } from "../model/reasons";
 
 describe.each([
   ["en", en],
@@ -19,9 +17,5 @@ describe.each([
 
   it("describe every lint finding", () => {
     expect(LINT_CODES.filter((code) => !translator.has(`BNA.Lint.${code}`))).toEqual([]);
-  });
-
-  it("describe every migration warning", () => {
-    expect(MIGRATION_WARNINGS.filter((code) => !translator.has(`BNA.Migration.Warning.${code}`))).toEqual([]);
   });
 });

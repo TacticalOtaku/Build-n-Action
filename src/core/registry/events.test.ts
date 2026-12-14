@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CONTINUATION_EVENTS, EVENT_TYPES, TRIGGER_EVENTS, type EventType } from "./constants";
+import { CONTINUATION_EVENTS, EVENT_TYPES, TRIGGER_EVENTS, type EventType } from "../data/constants";
 import { EVENTS } from "./events";
 import { defaultsFor } from "./fields";
 import { getEvent } from "./index";

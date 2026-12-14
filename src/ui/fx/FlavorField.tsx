@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useThemeName } from "../theme/theme";
 import { drawFrame } from "./draw";
 import { FLAVOR_SPECS, type FxFlavor } from "./flavors";
@@ -7,8 +7,15 @@ import { useFxLevel } from "./level";
 import { ParticleSystem } from "./particles";
 import { subscribeTick } from "./ticker";
 
-/** How the "reduced" level scales the effect: calmer, fainter, fewer particles. */
-const REDUCED = { intensity: 0.55, speed: 0.5, particles: 0.35 };
+/** How the "reduced" level scales the effect: calmer, fainter, fewer particles, ~20 fps cap. */
+const REDUCED = { intensity: 0.55, speed: 0.5, particles: 0.35, frameMs: 50 };
+
+function prefersStaticFx(): boolean {
+  return (
+    document.body?.classList.contains("performance-low") === true ||
+    window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches === true
+  );
+}
 
 /**
  * The damage-type effect behind a result card's content: a GPU shader frame from the shared stage
@@ -18,10 +25,25 @@ export function FlavorField({ flavor, seed }: { flavor: FxFlavor; seed: number }
   const level = useFxLevel();
   const theme = useThemeName();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [staticFx, setStaticFx] = useState(prefersStaticFx);
+
+  useEffect(() => {
+    const sync = () => setStaticFx(prefersStaticFx());
+    sync();
+    const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    media?.addEventListener?.("change", sync);
+    const observer =
+      typeof MutationObserver !== "undefined" && document.body ? new MutationObserver(sync) : null;
+    observer?.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    return () => {
+      media?.removeEventListener?.("change", sync);
+      observer?.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || level === "off" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!canvas || level === "off" || staticFx) return;
     const context = canvas.getContext("2d");
     if (!context) return;
 
@@ -49,8 +71,15 @@ export function FlavorField({ flavor, seed }: { flavor: FxFlavor; seed: number }
     });
     visibilityObserver.observe(canvas);
 
+    let lastFrame = 0;
+    let accumulatedDt = 0;
     const unsubscribe = subscribeTick((now, dt) => {
       if (!visible || document.hidden) return;
+      accumulatedDt += dt;
+      if (reduced && now - lastFrame < REDUCED.frameMs) return;
+      const stepDt = reduced ? accumulatedDt : dt;
+      lastFrame = now;
+      accumulatedDt = 0;
       const time = (now / 1000) * (reduced ? REDUCED.speed : 1);
       context.setTransform(1, 0, 0, 1, 0, 0);
       context.clearRect(0, 0, canvas.width, canvas.height);
@@ -84,7 +113,7 @@ export function FlavorField({ flavor, seed }: { flavor: FxFlavor; seed: number }
       const particleRate = (shaded ? spec.overlay : 1) * (reduced ? REDUCED.particles : 1);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
       if (particleRate > 0) {
-        system.step(dt, particleRate);
+        system.step(stepDt, particleRate);
         drawFrame(context, system, spec, time, dark, { clear: false, band: !shaded });
       }
     });
@@ -94,8 +123,8 @@ export function FlavorField({ flavor, seed }: { flavor: FxFlavor; seed: number }
       sizeObserver.disconnect();
       visibilityObserver.disconnect();
     };
-  }, [flavor, level, theme, seed]);
+  }, [flavor, level, theme, seed, staticFx]);
 
-  if (level === "off") return null;
+  if (level === "off" || staticFx) return null;
   return <canvas ref={canvasRef} className="bna-fx" data-flavor={flavor} aria-hidden="true" />;
 }

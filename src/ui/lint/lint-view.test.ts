@@ -8,7 +8,7 @@ const { t } = createTranslator(en, { strict: true });
 
 const issues: LintIssue[] = [
   { code: "orphan-node", level: "warning", nodeId: "r" },
-  { code: "migrated", level: "info" },
+  { code: "item-tick-off-item", level: "info" },
   { code: "invalid-formula", level: "error", nodeId: "r", values: { formula: "1d" } },
   { code: "dead-event", level: "warning", nodeId: "ev" },
 ];
@@ -38,7 +38,7 @@ describe("lint view", () => {
       "invalid-formula",
       "orphan-node",
       "dead-event",
-      "migrated",
+      "item-tick-off-item",
     ]);
   });
 

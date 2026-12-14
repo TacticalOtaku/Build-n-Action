@@ -1,8 +1,8 @@
-import type { BlueprintSource } from "../../core/blueprint/types";
-import { effectReference, isEffectUuid, type EffectReference } from "../../core/facts/types";
+import type { BlueprintSource } from "../../core/model/blueprint";
+import { effectReference, isEffectUuid, type EffectReference } from "../../core/model/facts";
 import { log } from "../../core/log";
-import { asRecord, asString } from "../../core/registry/data";
-import { blueprintUuid } from "../../core/storage/repository";
+import { asRecord, asString } from "../../core/data/data";
+import { blueprintUuid } from "../../core/ids/ids";
 import {
   BLUEPRINT_DRAG,
   createEditorHost,
@@ -10,19 +10,20 @@ import {
   runSimulation,
   simulatedRollMode,
   type SimulationPrepared,
-} from "../../runtime/editor-host";
-import { buildRollFacts, type RollDetailsInput } from "../../runtime/facts";
-import { rollDataPaths } from "../../runtime/paths";
-import { callList, listOf, read } from "../../runtime/read";
+} from "../../runtime/editor/editor-host";
+import { buildRollFacts, type RollDetailsInput } from "../../runtime/facts/facts";
+import { rollDataPaths } from "../../runtime/facts/paths";
+import { callList, listOf, read } from "../../runtime/facts/read";
 import type {
   EditorHost,
   SimulationItem,
   SimulationOption,
   SimulationRequest,
   SimulationResult,
-} from "../../ui/host";
-import { entryFor, traitTrees } from "../collect";
-import { counterRows, countersHost, counterStore } from "../counters";
+} from "../../runtime/editor/host-types";
+import { entryFor, traitTrees } from "../play/collect";
+import { counterRows, countersHost } from "./counters-host";
+import { counterStore } from "../sync/counters";
 import {
   blueprintFromUuid,
   carrierItem,
@@ -31,11 +32,11 @@ import {
   isDocument,
   originRollData,
   ownerActor,
-} from "../documents";
-import { createEffectsHost } from "../effects";
-import { libraryHost } from "../library";
-import { makeRoller } from "../play";
-import { CLIENT_SETTINGS, clientSetting, setClientSetting } from "../settings";
+} from "../sync/documents";
+import { createEffectsHost } from "../library/effects";
+import { libraryHost } from "../library/library";
+import { makeRoller } from "../play/play";
+import { CLIENT_SETTINGS, clientSetting, setClientSetting } from "../sync/settings";
 
 function byLabel(a: SimulationOption, b: SimulationOption): number {
   return a.label.localeCompare(b.label, game.i18n.lang);

@@ -6,11 +6,11 @@ body,
 }
 
 body {
-  background: #0c1522;
+  background: #0b0d12;
 }
 
 body[data-theme="light"] {
-  background: #eef2f7;
+  background: #f4efe6;
 }
 
 .playground {
@@ -24,15 +24,17 @@ body[data-theme="light"] {
   align-items: center;
   gap: 16px;
   padding: 6px 14px;
-  background: #060b12;
-  color: #8796ad;
+  border-bottom: 1px solid rgba(242, 236, 224, 0.11);
+  background: #090b10;
+  color: #a6a29a;
   font:
-    12px/1.4 system-ui,
+    12px/1.4 "BNA Onest",
+    system-ui,
     sans-serif;
 }
 
 .playground__bar strong {
-  color: #d5deea;
+  color: #f0ede6;
   font-weight: 600;
 }
 

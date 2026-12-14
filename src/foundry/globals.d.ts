@@ -1,4 +1,4 @@
-// Minimal declarations of the Foundry VTT 14 / dnd5e 5.3 globals this module uses. Foundry data is
+// Minimal declarations of the Foundry VTT 14 / dnd5e 6.1 globals this module uses. Foundry data is
 // typed structurally and read through src/runtime/read.ts; there are no fvtt-types and no `any`.
 
 export {};
@@ -77,12 +77,6 @@ declare global {
     readonly bounds: unknown;
     readonly shape?: ShapeLike;
     getShape?(): ShapeLike | null;
-  }
-
-  interface TemplatePlaceable {
-    readonly document: { x: number; y: number };
-    readonly shape?: ShapeLike;
-    _computeShape?(): ShapeLike | null;
   }
 
   interface DieTermLike {
