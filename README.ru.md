@@ -39,9 +39,9 @@ https://github.com/TacticalOtaku/Build-n-Action/releases/latest/download/module.
 
 ## Скриншоты
 
-![Визуальный редактор графов Когда → Если → Тогда и инспектор](docs/screenshots/editor-graph.png)
-![Встроенный симулятор проверки, показывающий вычисленные шаги и применённые бонусы](docs/screenshots/editor-test-simulator.png)
-![Встроенная галерея шаблонов с 14 готовыми пресетами D&D 5e](docs/screenshots/editor-templates.png)
+![Визуальный редактор графов Когда → Если → Тогда в тёмной теме на примере Divine Smite](docs/screenshots/editor-graph.png)
+![Встроенный симулятор проверки, показывающий вычисленные шаги и применённый бонус](docs/screenshots/editor-test-simulator.png)
+![Командная палитра добавления узлов и инспектор справа](docs/screenshots/editor-node-palette.png)
 
 ---
 

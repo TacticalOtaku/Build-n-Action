@@ -47,8 +47,8 @@ export function createManifest(version = MODULE_VERSION) {
       },
       {
         type: "screenshot",
-        url: `${SCREENSHOTS_BASE}/editor-templates.png`,
-        caption: "Built-in template gallery with 14 ready-to-use D&D 5e blueprint presets",
+        url: `${SCREENSHOTS_BASE}/editor-node-palette.png`,
+        caption: "Command palette for adding nodes alongside the node inspector",
       },
     ],
     socket: true,

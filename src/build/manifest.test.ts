@@ -32,8 +32,8 @@ describe("createManifest", () => {
       },
       {
         type: "screenshot",
-        url: "https://raw.githubusercontent.com/TacticalOtaku/Build-n-Action/main/docs/screenshots/editor-templates.png",
-        caption: "Built-in template gallery with 14 ready-to-use D&D 5e blueprint presets",
+        url: "https://raw.githubusercontent.com/TacticalOtaku/Build-n-Action/main/docs/screenshots/editor-node-palette.png",
+        caption: "Command palette for adding nodes alongside the node inspector",
       },
     ]);
     expect(manifest.relationships.systems).toEqual([

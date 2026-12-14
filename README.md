@@ -39,9 +39,9 @@ https://github.com/TacticalOtaku/Build-n-Action/releases/latest/download/module.
 
 ## Screenshots
 
-![Visual When → If → Then blueprint editor and inspector](docs/screenshots/editor-graph.png)
-![Built-in Test simulator showing evaluated steps and applied bonuses](docs/screenshots/editor-test-simulator.png)
-![Built-in template gallery with 14 D&D 5e presets](docs/screenshots/editor-templates.png)
+![Visual When → If → Then blueprint editor in dark theme showing Divine Smite](docs/screenshots/editor-graph.png)
+![Built-in Test simulator showing evaluated steps and applied bonus](docs/screenshots/editor-test-simulator.png)
+![Node command palette and right-hand node inspector](docs/screenshots/editor-node-palette.png)
 
 ---
 
