@@ -300,7 +300,8 @@
         "manual": "By hand",
         "shortRest": "Short or long rest",
         "longRest": "Long rest",
-        "turnStart": "Start of my turn"
+        "turnStart": "Start of my turn",
+        "combatEnd": "End of combat"
       }
     },
     "Field": {

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const css = readFileSync(new URL("./tokens.css", import.meta.url), "utf8");
+const editorCss = readFileSync(new URL("./editor.css", import.meta.url), "utf8");
 const stylesCss = readFileSync(new URL("../../foundry/styles.css", import.meta.url), "utf8");
 
 function blockFrom(source: string, selector: string): Record<string, string> {
@@ -73,5 +74,10 @@ describe("theme tokens", () => {
       }
     }
     expect(contrast(tokens["--bna-then-ink"]!, tokens["--bna-then"]!)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("keeps the base button color reset below button variant selectors", () => {
+    expect(editorCss).toContain(":where(.bna-app) button {");
+    expect(editorCss).not.toMatch(/^\s*\.bna-app button\s*\{/m);
   });
 });

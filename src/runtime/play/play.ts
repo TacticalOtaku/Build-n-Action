@@ -1,5 +1,10 @@
 import type { BlueprintSource } from "../../core/model/blueprint";
-import { buildCounterLookups, substituteCounters, type CounterStore } from "../../core/counters/counters";
+import {
+  buildCounterLookups,
+  substituteCounters,
+  type CounterResetEvent,
+  type CounterStore,
+} from "../../core/counters/counters";
 import { hasStringDeep, mapStringsDeep } from "../../core/data/data";
 import {
   MAX_SIGNAL_DEPTH,
@@ -273,10 +278,26 @@ export function reminderKey(intent: Pick<ChainIntent, "blueprintId" | "nodeId">)
   return `${intent.blueprintId}|${intent.nodeId}`;
 }
 
-/** Combat passed to `onCombatStart`. */
+/** Combat passed to `onCombatStart` and `onCombatEnd`. */
 export interface CombatStartInput<TActor, TToken> {
   id: string;
   combatants: readonly { id: string; actor: TActor | null; token: TToken | null }[];
+}
+
+function distinctCombatants<TActor, TToken>(
+  combat: CombatStartInput<TActor, TToken>,
+  documentUuid: (actor: TActor) => string,
+): { id: string; actor: TActor; token: TToken | null }[] {
+  const seen = new Set<string>();
+  return combat.combatants.filter((entry): entry is { id: string; actor: TActor; token: TToken | null } => {
+    if (!entry.actor) return false;
+    const uuid = documentUuid(entry.actor);
+    if (uuid) {
+      if (seen.has(uuid)) return false;
+      seen.add(uuid);
+    }
+    return true;
+  });
 }
 
 /** Choices and reminders waiting for the roll dialog. */
@@ -432,7 +453,7 @@ export interface PlayAdapter<TActor, TDocument, TItem, TToken, TConfig> {
     data: Record<string, unknown>,
   ): TToken[];
   requestSave(request: SaveRequest): Promise<SaveOutcome | null>;
-  resetCounters(actor: TActor, event: "shortRest" | "longRest" | "turnStart"): Promise<void>;
+  resetCounters(actor: TActor, event: CounterResetEvent): Promise<void>;
   sendTrigger(event: EventType, actorUuid: string, key: string): void;
   choiceData(
     info: PlaySourceInfo<TActor, TDocument, TItem>,
@@ -1101,20 +1122,21 @@ export function createPlay<TActor, TDocument, TItem, TToken, TConfig>(
 
     async onCombatStart(combat: CombatStartInput<TActor, TToken>): Promise<void> {
       if (!adapter.isActiveGM()) return;
-      const seen = new Set<string>();
-      for (const entry of combat.combatants) {
-        if (!entry.actor) continue;
+      for (const entry of distinctCombatants(combat, adapter.documentUuid)) {
         const uuid = adapter.documentUuid(entry.actor);
-        if (uuid) {
-          if (seen.has(uuid)) continue;
-          seen.add(uuid);
-        }
         await runTrigger({
           event: "combatStart",
           actor: entry.actor,
           token: entry.token,
           key: `${combat.id}|combatStart|${uuid || entry.id}`,
         });
+      }
+    },
+
+    async onCombatEnd(combat: CombatStartInput<TActor, TToken>): Promise<void> {
+      if (!adapter.isActiveGM()) return;
+      for (const entry of distinctCombatants(combat, adapter.documentUuid)) {
+        await adapter.resetCounters(entry.actor, "combatEnd");
       }
     },
   };

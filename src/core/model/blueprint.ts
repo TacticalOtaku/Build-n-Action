@@ -29,9 +29,15 @@ export interface BlueprintEdge {
 }
 
 export type CounterScope = "actor" | "blueprint";
-export type CounterReset = "manual" | "shortRest" | "longRest" | "turnStart";
+export type CounterReset = "manual" | "shortRest" | "longRest" | "turnStart" | "combatEnd";
 
-export const COUNTER_RESETS: readonly CounterReset[] = ["manual", "shortRest", "longRest", "turnStart"];
+export const COUNTER_RESETS: readonly CounterReset[] = [
+  "manual",
+  "shortRest",
+  "longRest",
+  "turnStart",
+  "combatEnd",
+];
 
 export const DEFAULT_COUNTER: Omit<CounterDef, "name"> = { min: 0, max: null, initial: 0, reset: "manual" };
 

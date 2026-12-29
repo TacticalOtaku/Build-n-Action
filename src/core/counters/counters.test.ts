@@ -73,6 +73,27 @@ describe("counter resets", () => {
     expect(counterResets(store, [blueprint], "longRest")).toEqual({ rage: 0 });
     expect(counterResets(store, [blueprint], "turnStart")).toEqual({ "aB3dE5gH7jK9mN1p:hits": 0 });
   });
+
+  it("resets only combatEnd counters when combat ends", () => {
+    const battleStore = readCounterStore({
+      defs: {
+        rage,
+        combo: { name: "combo", min: 0, max: 5, initial: 0, reset: "combatEnd" },
+      },
+    });
+    const battleBlueprint = {
+      id: "BattleBp00000001",
+      counters: [{ name: "uses", min: 0, max: 2, initial: 2, reset: "combatEnd" as const }],
+    };
+    expect(counterResets(battleStore, [blueprint, battleBlueprint], "combatEnd")).toEqual({
+      combo: 0,
+      "BattleBp00000001:uses": 2,
+    });
+    expect(counterResets(battleStore, [blueprint, battleBlueprint], "longRest")).toEqual({ rage: 0 });
+    expect(counterResets(battleStore, [blueprint, battleBlueprint], "turnStart")).toEqual({
+      "aB3dE5gH7jK9mN1p:hits": 0,
+    });
+  });
 });
 
 describe("formulas", () => {

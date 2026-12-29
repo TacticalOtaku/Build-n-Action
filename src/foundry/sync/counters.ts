@@ -4,6 +4,7 @@ import {
   counterResets,
   readCounterStore,
   type CounterLookups,
+  type CounterResetEvent,
   type CounterStore,
 } from "../../core/counters/counters";
 import { MODULE_SCOPE } from "../../core/data/constants";
@@ -38,10 +39,7 @@ export function counterLookups(
 }
 
 /** Reset the actor's counters that the event resets (GM side, with the triggers). */
-export async function resetCounters(
-  actor: FoundryDocument,
-  event: "shortRest" | "longRest" | "turnStart",
-): Promise<void> {
+export async function resetCounters(actor: FoundryDocument, event: CounterResetEvent): Promise<void> {
   const resets = counterResets(counterStore(actor), actorBlueprints(actor), event);
   const updates = Object.fromEntries(
     Object.entries(resets).map(([key, value]) => [`flags.${MODULE_SCOPE}.counters.values.${key}`, value]),

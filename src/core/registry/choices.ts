@@ -27,7 +27,7 @@ export const STATIC = {
   counterScope: choices("counterScope", ["actor", "blueprint"]),
   counterAction: choices("counterAction", ["add", "subtract", "set", "reset"]),
   counterOperator: choices("counterOperator", ["EQ", "NE", "LT", "LE", "GT", "GE"]),
-  counterReset: choices("counterReset", ["manual", "shortRest", "longRest", "turnStart"]),
+  counterReset: choices("counterReset", ["manual", "shortRest", "longRest", "turnStart", "combatEnd"]),
   riderScope: choices("riderScope", ["sameActivation", "nextRoll"]),
   riderRoll: choices("riderRoll", ["attackRoll", "damageRoll", "savingThrow", "abilityCheck"]),
   durationUnit: choices("durationUnit", ["uses", "rounds", "turns", "untilRest"]),

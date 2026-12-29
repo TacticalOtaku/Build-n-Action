@@ -754,22 +754,27 @@ function combatantActorToken(
   return { actor, token: (read(entry, "token.object") as TokenPlaceable | null | undefined) ?? null };
 }
 
+function combatInput(combat: unknown) {
+  return {
+    id: asString(read(combat, "id")),
+    combatants: listOf(read(combat, "combatants")).flatMap((entry) => {
+      const resolved = combatantActorToken(entry);
+      return resolved ? [{ id: asString(read(entry, "id")), ...resolved }] : [];
+    }),
+  };
+}
+
 export function registerPlayHooks(): void {
   registerPreRollHooks();
   registerReactionHooks();
   Hooks.on(
     "combatStart",
-    (combat: unknown) =>
-      void guardedAsync("combat start", () =>
-        play.onCombatStart({
-          id: asString(read(combat, "id")),
-          combatants: listOf(read(combat, "combatants")).flatMap((entry) => {
-            const resolved = combatantActorToken(entry);
-            return resolved ? [{ id: asString(read(entry, "id")), ...resolved }] : [];
-          }),
-        }),
-      ),
+    (combat: unknown) => void guardedAsync("combat start", () => play.onCombatStart(combatInput(combat))),
   );
+  Hooks.on("deleteCombat", (combat: unknown) => {
+    if (read(combat, "started") !== true) return;
+    void guardedAsync("combat end", () => play.onCombatEnd(combatInput(combat)));
+  });
   Hooks.on(
     "combatTurnChange",
     (combat: unknown, previous: unknown, current: unknown) =>

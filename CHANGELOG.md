@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.0.1
+
+### Added
+
+- **End of combat counter reset**: counters can now reset at the end of combat ("End of combat" / "Конец боя") for per-battle tracking. When a started combat ends, matching counters on each combatant reset to their starting value (0 by default). Deleting an unstarted encounter leaves them unchanged (#12).
+
+### Fixed
+
+- **Save and danger button contrast**: fixed the "Save" button in the Counters dialog blending into its background in both dark and light themes, and restored the warning color on danger buttons (#12).
+
 ## 3.0.0
 
 ### Breaking Changes

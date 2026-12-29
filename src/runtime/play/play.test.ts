@@ -590,6 +590,32 @@ describe("createPlay orchestration", () => {
     expect(env.whisperedDetails).toEqual([{ text: "Initiative!", audience: "all", actor: "Actor.hero" }]);
   });
 
+  it("resets combatEnd counters once per distinct combatant actor only on the active GM", async () => {
+    const env = harness([]);
+
+    env.setGM(false);
+    await env.play.onCombatEnd({
+      id: "cmb-1",
+      combatants: [{ id: "c1", actor: env.hero, token: env.heroToken }],
+    });
+    expect(env.resetCalls).toEqual([]);
+
+    env.setGM(true);
+    await env.play.onCombatEnd({
+      id: "cmb-1",
+      combatants: [
+        { id: "c1", actor: env.hero, token: env.heroToken },
+        { id: "c2", actor: env.hero, token: env.heroToken },
+        { id: "c3", actor: env.foe, token: env.foeToken },
+        { id: "c4", actor: null, token: null },
+      ],
+    });
+    expect(env.resetCalls).toEqual([
+      { actor: "Actor.hero", event: "combatEnd" },
+      { actor: "Actor.foe", event: "combatEnd" },
+    ]);
+  });
+
   it("syncs dialog for rollAdvantage, allows riders with rollAdvantage, and posts only unshown reminders after roll proceeds", async () => {
     const bpAdv = createBlueprint({
       id: "RollAdvBp0000001",

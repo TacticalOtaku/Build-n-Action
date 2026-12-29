@@ -76,10 +76,11 @@ function clamp(value: number, def: CounterDef): number {
   return def.max === null ? floored : Math.min(def.max, floored);
 }
 
-function resetsOn(event: "shortRest" | "longRest" | "turnStart", reset: CounterReset): boolean {
-  if (event === "turnStart") return reset === "turnStart";
-  if (event === "shortRest") return reset === "shortRest";
-  return reset === "shortRest" || reset === "longRest";
+export type CounterResetEvent = Exclude<CounterReset, "manual">;
+
+function resetsOn(event: CounterResetEvent, reset: CounterReset): boolean {
+  if (event === "longRest") return reset === "shortRest" || reset === "longRest";
+  return reset === event;
 }
 
 function nodeCounters(node: BlueprintNode): Readonly<Record<string, unknown>>[] {
@@ -185,7 +186,7 @@ export function nextCounterValue(current: number, action: string, amount: number
 export function counterResets(
   store: CounterStore,
   blueprints: readonly Pick<BlueprintSource, "id" | "counters">[],
-  event: "shortRest" | "longRest" | "turnStart",
+  event: CounterResetEvent,
 ): Record<string, number> {
   const resets: Record<string, number> = {};
   for (const def of Object.values(store.defs)) {

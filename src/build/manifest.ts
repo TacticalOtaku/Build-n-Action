@@ -1,5 +1,5 @@
 /** Version used by the built package and the generated root module.json. */
-export const MODULE_VERSION = "3.0.0";
+export const MODULE_VERSION = "3.0.1";
 
 const REPOSITORY = "https://github.com/TacticalOtaku/Build-n-Action";
 const SCREENSHOTS_BASE =

@@ -64,12 +64,14 @@ describe("counters in the title block", () => {
     await userEvent.click(screen.getByRole("button", { name: "Add a counter to this blueprint" }));
     const names = screen.getAllByLabelText("Name");
     await userEvent.type(names[names.length - 1] as HTMLElement, "Streak");
+    const resets = screen.getAllByLabelText("Resets");
+    await userEvent.selectOptions(resets[resets.length - 1] as HTMLElement, "combatEnd");
     await userEvent.click(screen.getByRole("button", { name: "Save" }));
     expect(dispatch).toHaveBeenCalledWith({
       type: "setCounters",
       counters: [
         { name: "hits", min: 0, max: 3, initial: 0, reset: "turnStart" },
-        { name: "streak", min: 0, max: null, initial: 0, reset: "manual" },
+        { name: "streak", min: 0, max: null, initial: 0, reset: "combatEnd" },
       ],
     });
     expect(counters.saveActorDefs).toHaveBeenCalledWith([

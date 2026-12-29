@@ -31,7 +31,7 @@
     outline-offset: 1px;
   }
 
-  .bna-app button {
+  :where(.bna-app) button {
     font: inherit;
     color: inherit;
   }
